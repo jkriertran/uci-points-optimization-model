@@ -9,9 +9,19 @@ permissions:
   contents: write
   issues: write
 
+# Both refresh jobs write generated data back to the same branch. Serializing
+# them prevents a successful scrape from losing a push race with the other job.
+concurrency:
+  group: uci-data-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh-proteam-snapshots:
-    runs-on: ubuntu-latest
+    # PCS began returning HTTP 403 to GitHub's Ubuntu runner pool on 2026-11-18.
+    # The scraper already uses a Darwin browser fingerprint, so run it from the
+    # matching macOS pool instead of repeatedly hitting the blocked Linux pool.
+    runs-on: macos-15
+    timeout-minutes: 45
 
     steps:
       - name: Check out repository
@@ -21,6 +31,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+          cache: pip
 
       - name: Install dependencies
         run: |
