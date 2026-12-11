@@ -17,10 +17,9 @@ concurrency:
 
 jobs:
   refresh-proteam-snapshots:
-    # PCS began returning HTTP 403 to GitHub's Ubuntu runner pool on 2026-11-18.
-    # The scraper already uses a Darwin browser fingerprint, so run it from the
-    # matching macOS pool instead of repeatedly hitting the blocked Linux pool.
-    runs-on: macos-15
+    # PCS blocks GitHub-hosted runner networks with HTTP 403. Keep this job on
+    # the repository-scoped Mac Studio runner and require its dedicated label.
+    runs-on: [self-hosted, macOS, ARM64, uci-refresh]
     timeout-minutes: 45
 
     steps:
