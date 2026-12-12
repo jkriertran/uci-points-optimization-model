@@ -181,6 +181,12 @@ def main() -> None:
         _write_csv(rider_results, rider_path, RIDER_RESULT_COLUMNS)
         _write_csv(statuses, status_path, COLLECTION_STATUS_COLUMNS)
 
+    # Reapply current aliases to restored checkpoints as well as newly fetched rows.
+    from uci_points_model.race_team_results import normalize_name
+    matches = rider_results["team_name"].map(lambda name: team_aliases.get(normalize_name(name), {}))
+    rider_results["professional_team_slug"] = matches.map(lambda value: value.get("team_slug"))
+    rider_results["professional_team_class"] = matches.map(lambda value: value.get("team_class"))
+    _write_csv(rider_results, rider_path, RIDER_RESULT_COLUMNS)
     team_results = aggregate_team_race_points(rider_results)
     team_path = Path(args.team_out)
     team_path.parent.mkdir(parents=True, exist_ok=True)

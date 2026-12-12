@@ -134,3 +134,40 @@ def test_validation_reconciles_to_race_total(tmp_path: Path) -> None:
     assert report["race_points_reconciled_count"] == 1
     assert report["worldteam_count_matched"] == 1
     assert report["proteam_count_matched"] == 1
+
+
+def test_signed_points_and_invalid_numbers():
+    import pytest
+    from uci_points_model.race_team_results import _parse_number
+    assert _parse_number('-15') == -15
+    assert _parse_number('−5') == -5
+    for value in ['oops', '15 points', 'NaN', 'inf']:
+        with pytest.raises(ValueError):
+            _parse_number(value)
+    race = {'race_id': 42, 'race_name': 'Test', 'year': 2026}
+    riders = parse_result_rows(RESULT_HTML.replace('125', '-15'), race=race,
+                              result_scope='race', stage_id='race', source_url='test')
+    teams = aggregate_team_race_points(riders)
+    snapshot = pd.DataFrame([{'race_id': 42, 'year': 2026, 'total_points': 70.5}])
+    status = pd.DataFrame([{'collection_status': 'complete'}])
+    report = validate_team_result_dataset(riders, teams, snapshot, status)
+    assert report['valid'] and report['negative_point_count'] == 1
+    assert not validate_team_result_dataset(pd.concat([riders, riders]), teams, snapshot, status)['valid']
+    wrong = snapshot.assign(total_points=99)
+    assert not validate_team_result_dataset(riders, teams, wrong, status)['valid']
+    for value in [float('nan'), float('inf'), 'invalid']:
+        bad = riders.copy()
+        bad['uci_points'] = bad['uci_points'].astype(object)
+        bad.loc[0, 'uci_points'] = value
+        assert not validate_team_result_dataset(bad, teams, snapshot, status)['valid']
+        with pytest.raises((ValueError, TypeError)):
+            aggregate_team_race_points(bad)
+
+
+def test_professional_aliases_do_not_match_development_teams():
+    from uci_points_model.race_team_results import normalize_name
+    aliases = load_professional_team_aliases('config/professional_teams_2026.csv')
+    for name in ['NSN', 'Tudor', 'Pinarello-Q36.5', 'MBH Bank Ballan Telecom Fort']:
+        assert normalize_name(name) in aliases
+    for name in ['NSN Development', 'Tudor Pro Cycling Team U23']:
+        assert normalize_name(name) not in aliases

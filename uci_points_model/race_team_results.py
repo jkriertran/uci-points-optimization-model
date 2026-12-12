@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 import re
@@ -181,7 +182,9 @@ def aggregate_team_race_points(rider_results: pd.DataFrame) -> pd.DataFrame:
     if rider_results.empty:
         return pd.DataFrame(columns=TEAM_RACE_COLUMNS)
     data = rider_results.copy()
-    data["uci_points"] = pd.to_numeric(data["uci_points"], errors="coerce").fillna(0.0)
+    data["uci_points"] = pd.to_numeric(data["uci_points"], errors="raise")
+    if not data["uci_points"].map(lambda value: pd.notna(value) and math.isfinite(value)).all():
+        raise ValueError("UCI points must be finite numbers")
     data["team_group_key"] = data["source_team_key"].fillna("").astype(str)
     missing_key = data["team_group_key"].eq("")
     data.loc[missing_key, "team_group_key"] = data.loc[missing_key, "team_name"].map(normalize_name)
@@ -230,7 +233,8 @@ def validate_team_result_dataset(
         else 0
     )
     points = pd.to_numeric(rider_results.get("uci_points"), errors="coerce")
-    invalid_point_count = int((points < 0).sum()) if points is not None else 0
+    invalid_point_count = int((~points.map(lambda value: pd.notna(value) and math.isfinite(value))).sum()) if points is not None else len(rider_results)
+    negative_point_count = int((points < 0).sum()) if points is not None else 0
 
     expected = race_snapshot[["race_id", "year", "total_points"]].copy()
     observed = (
@@ -266,6 +270,7 @@ def validate_team_result_dataset(
         "missing_team_columns": missing_team_columns,
         "duplicate_result_key_count": duplicate_count,
         "invalid_point_count": invalid_point_count,
+        "negative_point_count": negative_point_count,
         "race_points_compared_count": int(compared.sum()),
         "race_points_reconciled_count": int(reconciled.sum()),
         "race_points_reconciled_share": float(reconciled.sum() / compared.sum()) if compared.any() else 0.0,
@@ -306,6 +311,9 @@ def _link_identifier(href: str, *, expected_page: str) -> str | None:
 
 
 def _parse_number(value: object) -> float:
-    normalized = str(value or "").replace("\xa0", " ").replace(" ", "").replace(",", ".")
-    match = re.search(r"-?\d+(?:\.\d+)?", normalized)
-    return float(match.group(0)) if match else 0.0
+    normalized = str(value or "").replace("\u2212", "-").replace("\xa0", " ").replace(" ", "").replace(",", ".")
+    if not normalized:
+        return 0.0  # A blank source cell means no points awarded.
+    if not re.fullmatch(r"[+-]?\d+(?:\.\d+)?", normalized):
+        raise ValueError(f"Malformed UCI points cell: {value!r}")
+    return float(normalized)
