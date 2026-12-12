@@ -1,0 +1,101 @@
+name: Build Team Performance Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Smoke test or collect a full season"
+        required: true
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - full
+      years:
+        description: "Space-separated years. Start with 2026."
+        required: false
+        default: "2026"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uci-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  build-team-performance-data:
+    runs-on: [self-hosted, macOS, ARM64, uci-refresh]
+    timeout-minutes: 360
+
+    env:
+      PYTHON_BIN: /Users/jnk/actions-runners/uci-points-optimization-model/python-3.13/bin/python
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify configuration
+        run: |
+          "$PYTHON_BIN" --version
+          test -n "$FIRECRAWL_API_KEY" || {
+            echo "FIRECRAWL_API_KEY repository secret is required."
+            exit 1
+          }
+
+      - name: Install dependencies
+        run: |
+          "$PYTHON_BIN" -m pip install --upgrade pip
+          "$PYTHON_BIN" -m pip install -r requirements.txt pytest
+
+      - name: Run collector tests
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" -m pytest \
+            tests/test_fc_client.py \
+            tests/test_pcs_client.py \
+            tests/test_race_team_results.py -q
+
+      - name: Validate all professional teams against UCI ranking
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/build_professional_team_snapshot.py \
+            --out /tmp/professional_team_ranking_2026.csv
+
+      - name: Smoke-test race result collection
+        if: ${{ inputs.mode == 'smoke' }}
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/build_team_race_results.py \
+            --years 2026 \
+            --max-races 3 \
+            --minimum-complete-share 0.66 \
+            --rider-out /tmp/rider_race_results_2026_smoke.csv \
+            --team-out /tmp/team_race_points_2026_smoke.csv \
+            --status-out /tmp/team_race_collection_status_2026_smoke.csv \
+            --report-out /tmp/team_race_results_validation_2026_smoke.json
+
+      - name: Collect full team performance data
+        if: ${{ inputs.mode == 'full' }}
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/build_team_race_results.py \
+            --years ${{ inputs.years }} \
+            --resume
+          cp /tmp/professional_team_ranking_2026.csv data/professional_team_ranking_2026.csv
+
+      - name: Commit validated outputs
+        if: ${{ inputs.mode == 'full' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            data/professional_team_ranking_2026.csv \
+            data/rider_race_results_2026.csv \
+            data/team_race_points_2026.csv \
+            data/team_race_collection_status_2026.csv \
+            data/team_race_results_validation_2026.json
+          if git diff --cached --quiet; then
+            echo "No team performance changes to commit."
+            exit 0
+          fi
+          git commit -m "Collect 2026 team performance data"
+          git pull --rebase origin main
+          git push

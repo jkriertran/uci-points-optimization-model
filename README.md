@@ -264,6 +264,8 @@ That module:
 - Race-category changes are handled explicitly, so a historical `1.1` version and a later `1.Pro` version are not blended into one uninterrupted target history.
 - The app now includes a lightweight beta route-profile x specialty-fit overlay, but it is inferred from event structure rather than full GPX or gradient data.
 - `scripts/build_race_environment_snapshot.py` builds a separate, provenance-aware stage and race enrichment layer with Firecrawl-extracted course facts, rule-based parcours classes, and Open-Meteo historical weather. The enrichment remains separate from production scoring until coverage and holdout tests justify using it.
+- `scripts/build_team_race_results.py` preserves rider-level UCI result rows and aggregates actual points by team, race, GC, and stage. Its validation report reconciles those totals back to the completed-race snapshot.
+- `config/professional_teams_2026.csv` defines the 18 WorldTeams and 16 ProTeams used for stable team matching. `scripts/build_professional_team_snapshot.py` collects their UCI ranking totals and rider contributions.
 - The ProTeam monitor is a concentration-risk dashboard, not a rider-performance model.
 - Team profiles are archetype-aware planning defaults, not rider-level forecasts.
 - Optimizer-backed team weights are fit from saved EV rows with known actual points and regularized toward the current profile or archetype prior.

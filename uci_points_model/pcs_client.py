@@ -127,8 +127,16 @@ class ProCyclingStatsClient:
         entries: list[TeamRankingEntry] = []
         missing: list[str] = []
         for tracked in self._tracked_proteams():
-            normalized_name = _normalize_team_name(tracked["team_name"])
-            ranking = ranking_by_name.get(normalized_name)
+            candidate_names = [tracked["team_name"]]
+            candidate_names.extend(str(tracked.get("aliases") or "").split(";"))
+            ranking = next(
+                (
+                    ranking_by_name.get(_normalize_team_name(candidate))
+                    for candidate in candidate_names
+                    if candidate and ranking_by_name.get(_normalize_team_name(candidate)) is not None
+                ),
+                None,
+            )
             if ranking is None:
                 missing.append(tracked["team_name"])
                 continue
@@ -139,8 +147,8 @@ class ProCyclingStatsClient:
                 TeamRankingEntry(
                     team_rank=int(ranking["Rank"]),
                     team_name=tracked["team_name"],
-                    team_slug=tracked["pcs_team_slug"],
-                    team_class="PRT",
+                    team_slug=tracked.get("pcs_team_slug") or tracked["team_slug"],
+                    team_class=tracked.get("team_class") or "PRT",
                     ranking_points=float(ranking.get("Points") or 0.0),
                     team_path=team_path,
                     breakdown_path=(
