@@ -15,6 +15,7 @@ import requests
 
 
 FIRECRAWL_SCRAPE_URL = "https://api.firecrawl.dev/v2/scrape"
+FIRECRAWL_SEARCH_URL = "https://api.firecrawl.dev/v2/search"
 OPEN_METEO_GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 OPEN_METEO_ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
@@ -57,6 +58,7 @@ STAGE_ENVIRONMENT_COLUMNS = [
     "is_itt",
     "is_ttt",
     "source_profile_class",
+    "source_profile_score",
     "parcours_class",
     "parcours_difficulty_score",
     "parcours_confidence",
@@ -152,6 +154,10 @@ RACE_ENVIRONMENT_SCHEMA: dict[str, Any] = {
                 "unknown",
                 None,
             ],
+        },
+        "source_profile_score": {
+            "type": ["number", "null"],
+            "description": "A profile score explicitly printed by the source, if present.",
         },
         "profile_image_url": {"type": ["string", "null"]},
         "evidence": {"type": ["string", "null"]},
@@ -372,6 +378,78 @@ class FirecrawlRaceEnvironmentClient:
             raise last_error
         raise ValueError(f"Firecrawl failed to extract {url}")
 
+    def search_urls(self, query: str, limit: int = 5) -> list[str]:
+        payload = {
+            "query": query,
+            "limit": max(1, min(int(limit), 10)),
+            "sources": [{"type": "web"}],
+        }
+        retryable = {429, 500, 502, 503, 504}
+        last_error: Exception | None = None
+        for attempt in range(max(1, self.max_attempts)):
+            self._wait_for_slot()
+            response = requests.post(
+                FIRECRAWL_SEARCH_URL,
+                headers={
+                    "Authorization": f"Bearer {self.api_key}",
+                    "Content-Type": "application/json",
+                },
+                json=payload,
+                timeout=self.timeout,
+            )
+            if response.status_code in retryable and attempt + 1 < self.max_attempts:
+                time.sleep(2**attempt)
+                continue
+            try:
+                response.raise_for_status()
+                body = response.json()
+                data = body.get("data", body)
+                if isinstance(data, dict):
+                    items = data.get("web") or data.get("data") or []
+                elif isinstance(data, list):
+                    items = data
+                else:
+                    items = []
+                urls: list[str] = []
+                for item in items:
+                    url = item.get("url") if isinstance(item, dict) else None
+                    if url and str(url) not in urls:
+                        urls.append(str(url))
+                return urls
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+                if attempt + 1 < self.max_attempts:
+                    time.sleep(2**attempt)
+        if last_error is not None:
+            raise last_error
+        return []
+
+    def discover_procyclingstats_url(
+        self,
+        race_name: str,
+        year: int,
+        stage_id: str | None = None,
+    ) -> str | None:
+        stage_query = f' "stage {stage_id}"' if stage_id and stage_id != "race" else ""
+        query = f'site:procyclingstats.com/race "{race_name}" {int(year)}{stage_query}'
+        candidates = self.search_urls(query, limit=5)
+        scored: list[tuple[int, str]] = []
+        normalized_name_tokens = {
+            token for token in re.findall(r"[a-z0-9]+", race_name.casefold()) if len(token) >= 3
+        }
+        for url in candidates:
+            normalized_url = url.casefold()
+            if "procyclingstats.com/race/" not in normalized_url:
+                continue
+            score = 0
+            if f"/{int(year)}/" in normalized_url or f"-{int(year)}" in normalized_url:
+                score += 4
+            score += sum(token in normalized_url for token in normalized_name_tokens)
+            if stage_id and stage_id != "race" and f"stage-{stage_id}" in normalized_url:
+                score += 2
+            scored.append((score, url))
+        return max(scored, default=(0, None), key=lambda item: item[0])[1]
+
     def _wait_for_slot(self) -> None:
         wait_seconds = self.delay_seconds - (time.monotonic() - self._last_request_at)
         if wait_seconds > 0:
@@ -586,14 +664,40 @@ def normalize_extraction(
         "is_itt": _to_bool(raw.get("is_itt")),
         "is_ttt": _to_bool(raw.get("is_ttt")),
         "source_profile_class": normalize_profile_class(raw.get("source_profile_class")),
+        "source_profile_score": _to_float(raw.get("source_profile_score")),
         "profile_image_url": raw.get("profile_image_url"),
         "parcours_source_url": source_url,
-        "parcours_source": "FirstCycling via Firecrawl JSON extraction",
+        "parcours_source": raw.get("_source_name") or "FirstCycling via Firecrawl JSON extraction",
         "parcours_evidence": raw.get("evidence"),
         "extraction_confidence": raw.get("extraction_confidence"),
         "extracted_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     return calculate_parcours_features(record)
+
+
+def merge_course_extractions(
+    primary: dict[str, Any],
+    fallback: dict[str, Any],
+    *,
+    fallback_url: str,
+) -> dict[str, Any]:
+    merged = dict(primary)
+    unknown_values = {None, "", "unknown", "missing"}
+    for field_name in RACE_ENVIRONMENT_SCHEMA["properties"]:
+        primary_value = merged.get(field_name)
+        fallback_value = fallback.get(field_name)
+        if primary_value in unknown_values and fallback_value not in unknown_values:
+            merged[field_name] = fallback_value
+
+    evidence = [
+        str(value).strip()
+        for value in (primary.get("evidence"), fallback.get("evidence"))
+        if value is not None and str(value).strip()
+    ]
+    merged["evidence"] = " | ".join(dict.fromkeys(evidence)) or None
+    merged["_source_name"] = "FirstCycling and ProCyclingStats via Firecrawl JSON extraction"
+    merged["_fallback_url"] = fallback_url
+    return merged
 
 
 def aggregate_race_environment(stage_df: pd.DataFrame) -> pd.DataFrame:
