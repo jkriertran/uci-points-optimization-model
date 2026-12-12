@@ -272,3 +272,23 @@ That module:
 - The roster-scenario overlay is deterministic and UI-only. It reuses saved Team Calendar EV artifacts, keeps `base_opportunity_points` and `execution_multiplier` fixed, and changes only team-fit plus participation assumptions.
 - The model still does not do true team-specific roster optimization, probable lineups, or internal role planning.
 - The startlist-strength proxy comes from FirstCycling's extended startlist stats (`Starts`, `Wins`, `Podium`, `Top 10`), not from private team power files or internal rankings.
+
+## Team performance and environment studies
+
+Open **Team Performance & Environment** in the app to inspect the published 2026
+team outcomes, UCI contribution snapshot, terrain, weather and collection status.
+Negative source points are preserved as net values; they are not malformed data.
+Cancelled/non-scoring result pages are documented by edition and stage in
+`config/non_scoring_result_pages.json`. Unknown weather/terrain stays unknown.
+
+Reproduce the descriptive tables and the separate race-opportunity holdout:
+
+```bash
+PYTHONPATH=. python scripts/study_team_environment.py
+PYTHONPATH=. python scripts/evaluate_2026_holdout.py
+```
+
+The descriptive studies include complete collections only and stratify by race
+category. They describe the collected `.1`/`.Pro` events, not the entire WorldTour
+calendar. They do not estimate causal weather effects or pre-race team strength.
+Race-day weather and year-end ranking contributions are not forecast predictors.

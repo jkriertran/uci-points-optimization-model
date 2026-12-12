@@ -23,28 +23,28 @@
     2024,
     2025
   ],
-  "walk_forward_objective": 0.8144099814175667,
-  "default_walk_forward_objective": 0.7956264504033173,
+  "walk_forward_objective": 0.8144099814175669,
+  "default_walk_forward_objective": 0.795546870529783,
   "optimized_bootstrap": {
     "spearman_95_ci": [
       0.5252577710135551,
-      0.7417511588815642
+      0.741484186964526
     ],
     "top_k_lift_95_ci": [
-      1.322295242433827,
-      1.665429071192819
+      1.3192049345976244,
+      1.6663702023757947
     ]
   },
   "optimized_vs_points_only": {
     "metric": "spearman",
     "first_score": "optimized_score",
     "second_score": "points_only_score",
-    "observed_difference": -0.03418909721806951,
+    "observed_difference": -0.03430925270609042,
     "difference_95_ci": [
-      -0.1230329995354902,
-      0.05339920965653353
+      -0.12308178715923254,
+      0.0530249146599649
     ],
-    "probability_first_exceeds_second": 0.236
+    "probability_first_exceeds_second": 0.235
   },
   "small_historical_startlists": 422,
   "small_historical_startlist_rate": 0.6133720930232558,
@@ -58,7 +58,7 @@
       "score_column": "optimized_score",
       "races": 79,
       "top_k": 16,
-      "spearman": 0.6472124005290055,
+      "spearman": 0.6472124005290056,
       "top_k_precision": 0.5625,
       "top_k_value_capture": 0.8716759085862262,
       "top_k_mean_efficiency": 33.95037335004505,
