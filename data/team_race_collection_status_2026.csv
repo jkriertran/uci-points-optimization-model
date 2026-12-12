@@ -1,0 +1,150 @@
+race_id,race_name,year,category,race_type,expected_result_pages,parsed_result_pages,missing_result_pages,non_scoring_result_pages,non_scoring_notes,collection_status,error,checked_at_utc
+868,AlUla Tour,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:29:09+00:00
+24922,Classica Camp de Morvedre,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:20+00:00
+411,Clàssica Comunitat Valenciana 1969,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:22+00:00
+22183,Gran Premio Castellón,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:24+00:00
+274,Trofeo Andratx - Pollença,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:25+00:00
+271,Trofeo Calvià,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:32+00:00
+100,Trofeo Serra Tramuntana,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:34+00:00
+129,Clasica de Almeria,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:29:35+00:00
+21999,Classic Var,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:37+00:00
+16519,Clásica Jaén,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:40+00:00
+121,Faun-Ardèche Classic,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:29:48+00:00
+18947,Figueira Champions Classic,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:29:49+00:00
+97,GP la Marseillaise,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:29:52+00:00
+18946,Muscat Classic,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:29:55+00:00
+4396,Tour de La Provence,2026,2.1,Stage race,4,4,0,,,complete,,2026-12-12T05:29:56+00:00
+111,Tour des Alpes-Maritimes,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:30:06+00:00
+57,Tour of Oman,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:30:08+00:00
+83,Trofeo Palma,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:30:21+00:00
+27602,Visit South Aegean GP,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:30:23+00:00
+319,Volta Comunitat Valenciana,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:30:25+00:00
+107,Volta ao Algarve,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:30:37+00:00
+110,Vuelta a Andalucía,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:30:55+00:00
+106,Étoile de Bessèges,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:31:14+00:00
+123,Bredene Koksijde Classic,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:31:26+00:00
+22014,Clásica Terres de l´Ebre,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:31:27+00:00
+114,Coppi e Bartali,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:31:33+00:00
+116,Ename Samyn Classic,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:31:44+00:00
+432,Faun Drome Classic,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:31:47+00:00
+2729,GP Jean-Pierre Monseré,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:31:48+00:00
+146,GP de Denain,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:31:50+00:00
+109,Giro di Sardegna,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:31:52+00:00
+84,Kuurne-Brussel-Kuurne,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:32:07+00:00
+260,La Roue Tourangelle,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:32:09+00:00
+89,Milano - Torino,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:32:11+00:00
+122,Nokere Koerse,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:32:13+00:00
+145,Paris - Camembert,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:32:14+00:00
+27604,Region on Dodecanese GP,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:32:17+00:00
+132,Tour de Taiwan,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:32:20+00:00
+450,Tour du Rwanda,2026,2.1,Stage race,9,9,0,,,complete,,2026-12-12T05:32:33+00:00
+507,Tour of Thailand,2026,2.1,Stage race,7,7,0,,,complete,,2026-12-12T05:32:50+00:00
+112,Trofeo Laigueglia,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:33:04+00:00
+77,Brabantse Pijl,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:33:06+00:00
+15075,Classic Grand Besançon Doubs,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:33:09+00:00
+48,GP Miguel Indurain,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:33:10+00:00
+149,Giro dell'Appennino,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:33:12+00:00
+126,NXT Classic,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:33:14+00:00
+16526,O Gran Camiño,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:33:16+00:00
+437,Ronde van Limburg,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:33:29+00:00
+134,Route Adélie de Vitré,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:33:31+00:00
+217,Région Pays de la Loire Tour,2026,2.Pro,Stage race,5,5,0,,,complete,,2026-12-12T05:33:33+00:00
+56,Scheldeprijs,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:33:43+00:00
+1285,Tour du Jura,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:33:45+00:00
+139,Tour of Hainan,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:33:48+00:00
+62,Tour of the Alps,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:34:02+00:00
+153,Vuelta a Asturias,2026,2.1,Stage race,5,5,0,,,complete,,2026-12-12T05:34:16+00:00
+10204,Antwerp Port Epic,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:34:42+00:00
+27600,Baku-Khankendi Azerbaijan,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:34:43+00:00
+182,Boucles de l'Aulne,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:34:56+00:00
+343,Boucles de la Mayenne,2026,2.Pro,Stage race,5,5,0,,,complete,,2026-12-12T05:34:58+00:00
+537,Circuit de Wallonie,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:35:08+00:00
+24917,Classique Dunkerque,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:35:11+00:00
+7660,Famenne Ardenne Classic,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:35:12+00:00
+67,Flèche du Sud,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:35:15+00:00
+3277,GP Anicolor,2026,2.1,Stage race,4,4,0,,,complete,,2026-12-12T05:35:27+00:00
+4008,GP Beiras e Serra da Estrela,2026,2.1,Stage race,4,4,0,,,complete,,2026-12-12T05:35:35+00:00
+539,Grand Prix Criquielion,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:35:43+00:00
+180,Grand Prix du Morbihan,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:35:47+00:00
+144,Rund um Köln,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:35:48+00:00
+765,Tour de Hongrie,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:35:50+00:00
+147,Tour du Finistère,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:36:02+00:00
+513,Tour of Hellas,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:36:04+00:00
+152,Tour of Türkiye,2026,2.Pro,Stage race,9,9,0,,,complete,,2026-12-12T05:36:17+00:00
+148,Tro-Bro Leon,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:36:35+00:00
+50,Veenendaal Classic,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:36:37+00:00
+18948,Andorra MoraBanc Clàssica,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:36:39+00:00
+60,Baloise Belgium Tour,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:36:41+00:00
+64,Brussels Cycling Classic,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:36:53+00:00
+231,Circuit Franco-Belge,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:36:55+00:00
+199,GP Gippingen,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:36:57+00:00
+349,Heistse Pijl,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:36:59+00:00
+13188,Mercan'Tour Classic Alpes-Maritimes,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:37:01+00:00
+996,Muur Classic Geraardsbergen,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:37:03+00:00
+212,Route d'Occitanie,2026,2.1,Stage race,4,4,0,,,complete,,2026-12-12T05:37:05+00:00
+193,Tour de Wallonie,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:37:14+00:00
+250,Tour of Estonia,2026,2.1,Stage race,4,4,0,,,complete,,2026-12-12T05:37:27+00:00
+211,Tour of Slovenia,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:37:36+00:00
+258,Sibiu Cycling Tour,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:37:50+00:00
+63,Tour de l'Ain,2026,2.1,Stage race,4,4,0,,,complete,,2026-12-12T05:38:02+00:00
+38,Tour of Austria,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:38:11+00:00
+207,Villafranca de Ordizia,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:38:47+00:00
+85,Vuelta a Castilla y León,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:38:48+00:00
+259,Arctic Race of Norway,2026,2.Pro,Stage race,5,5,0,,,complete,,2026-12-12T05:38:50+00:00
+18951,China Xizang Trans-Himalaya,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:39:03+00:00
+202,Circuito de Getxo,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:39:17+00:00
+15209,Czech Tour,2026,2.Pro,Stage race,5,5,0,,,complete,,2026-12-12T05:39:19+00:00
+203,La Polynormande,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:39:31+00:00
+36,Lidl Deutschland Tour,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:39:32+00:00
+265,Philadelphia Classic,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:39:45+00:00
+32,PostNord Tour of Denmark,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:39:47+00:00
+187,TPC en Nouvelle-Aquitaine,2026,2.1,Stage race,5,5,0,,,complete,,2026-12-12T05:40:00+00:00
+191,Tour du Limousin,2026,2.1,Stage race,5,5,0,,,complete,,2026-12-12T05:40:15+00:00
+192,Vuelta a Burgos,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:40:51+00:00
+773,CRO Race,2026,2.Pro,Stage race,7,7,0,,,complete,,2026-12-12T05:41:04+00:00
+160,Coppa Sabatini,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:41:26+00:00
+168,Flandrien 0.0 Classic,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:41:28+00:00
+263,GP Industria & Artigianato,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:41:29+00:00
+171,GP d'Isbergues,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:41:33+00:00
+92,GP de Fourmies,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:41:34+00:00
+752,Giro d'Abruzzo,2026,2.1,Stage race,5,5,0,,,complete,,2026-12-12T05:41:37+00:00
+4025,Giro della Toscana,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:41:50+00:00
+1159,Giro di Campania,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:41:53+00:00
+444,Gooikse Pijl,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:41:54+00:00
+88,Gran Premio del Lazio,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:41:57+00:00
+167,Kamp. van Vlaanderen,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:42:00+00:00
+93,Lotto Grand Prix de Wallonie,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:42:01+00:00
+68,Memorial Pantani,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:42:04+00:00
+380,Okolo Slovenska,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:42:06+00:00
+170,Omloop van het Houtland,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:42:17+00:00
+949,Paris-Chauny,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:42:20+00:00
+37,Tour de Luxembourg,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:42:23+00:00
+16539,Tour of Binzhou,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:42:35+00:00
+45,Tour of Britain,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T05:42:37+00:00
+20780,Tour of Huangshan,2026,2.1,Stage race,4,4,0,,,complete,,2026-12-12T05:42:53+00:00
+20781,Tour of Istanbul,2026,2.1,Stage race,5,5,0,,,complete,,2026-12-12T05:43:01+00:00
+242,Tour of Taihu Lake,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:43:11+00:00
+205,Trofeo Matteotti,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:43:24+00:00
+213,ZLM Tour,2026,2.1,Stage race,6,6,0,,,complete,,2026-12-12T05:43:26+00:00
+159,Binche-Chimay-Binche,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:43:40+00:00
+125,Cholet Agglo Tour,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:43:41+00:00
+154,Chrono des Nations,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:43:43+00:00
+262,Coppa Agostoni,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:43:46+00:00
+196,Coppa Bernocchi,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:43:47+00:00
+24921,Eneco Tour,2026,2.1,Stage race,7,7,0,,,complete,,2026-12-12T05:43:49+00:00
+183,Giro del Veneto,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:44:08+00:00
+29,Giro dell'Emilia,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:44:10+00:00
+61,Gran Piemonte,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:44:15+00:00
+8499,Hong Kong Cyclothon,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:44:16+00:00
+95,Japan Cup,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:44:18+00:00
+158,Münsterland Giro,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:44:21+00:00
+28,Paris - Tours,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:44:22+00:00
+18945,Tour de Kyushu,2026,2.1,Stage race,4,4,0,,,complete,,2026-12-12T05:44:25+00:00
+128,Tour de Langkawi,2026,2.Pro,Stage race,9,9,0,,,complete,,2026-12-12T05:44:35+00:00
+94,Tour de Vendée,2026,1.1,One-day,1,1,0,,,complete,,2026-12-12T05:44:55+00:00
+190,Tre Valli Varesine,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:44:57+00:00
+15208,Veneto Classic,2026,1.Pro,One-day,1,1,0,,,complete,,2026-12-12T05:45:00+00:00
+175,4 Jours de Dunkerque,2026,2.Pro,Stage race,6,6,0,,,complete,,2026-12-12T15:55:48+00:00
+74,Vuelta a Murcia,2026,2.1,Stage race,1,1,0,2,gc: No final GC points after only one stage completed (https://cyclingpro.net/spaziociclismo/continental/vuelta-a-murcia-2026-nessun-punto-uci-per-la-classifica-generale-dopo-lannullamento-della-seconda-e-ultima-tappa/) | 2: Stage cancelled due to wind (https://www.cyclingnews.com/pro-cycling/races/race-neutralised-second-and-final-stage-of-vuelta-a-murcia-cancelled-due-to-gale-force-head-winds/),complete,,2026-12-12T16:00:05+00:00
+127,Tour of Magnificent Qinghai,2026,2.Pro,Stage race,8,8,0,1,6: Stage cancelled due to dangerous weather (https://tsgcycling.com/v1/tsg-opens-with-podium-before-enduring-toughest-test-at-tour-of-magnificent-qinghai/),complete,,2026-12-12T16:00:10+00:00
+197,Volta a Portugal,2026,2.1,Stage race,11,11,0,1,8: Stage neutralised; no stage result (https://www.cyclingnews.com/pro-cycling/racing/volta-a-portugal-neutralised-stage-8-concludes-in-mourning-following-tragic-death-of-finlay-tarling/),complete,,2026-12-12T16:00:29+00:00
