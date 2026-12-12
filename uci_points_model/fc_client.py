@@ -86,23 +86,42 @@ class FirstCyclingClient:
                 if len(cols) < 3:
                     continue
 
-                link = row.find("a", href=True)
-                if not link:
+                race_link = next(
+                    (
+                        link
+                        for link in row.find_all("a", href=True)
+                        if _extract_race_id(str(link.get("href", ""))) is not None
+                    ),
+                    None,
+                )
+                if race_link is None:
                     continue
 
-                race_id = _extract_race_id(link.get("href", ""))
+                race_id = _extract_race_id(str(race_link.get("href", "")))
                 if race_id is None:
                     continue
 
-                category = cols[2].get_text(" ", strip=True)
-                if category not in selected_categories:
+                cell_text = [col.get_text(" ", strip=True) for col in cols]
+                category = next(
+                    (value for value in cell_text if value in selected_categories),
+                    "",
+                )
+                if not category:
                     continue
 
+                date_label = next(
+                    (
+                        value
+                        for value in cell_text
+                        if value and value[0].isdigit() and "." in value
+                    ),
+                    "",
+                )
                 entries[race_id] = RaceCalendarEntry(
                     race_id=race_id,
-                    race_name=link.get_text(" ", strip=True),
+                    race_name=race_link.get_text(" ", strip=True),
                     category=category,
-                    date_label=cols[1].get_text(" ", strip=True),
+                    date_label=date_label,
                     month=month,
                     year=year,
                 )
@@ -193,9 +212,10 @@ class FirstCyclingClient:
 
 
 def _extract_race_id(href: str) -> int | None:
-    if not href.startswith("race.php"):
+    parsed = urlparse(href)
+    if parsed.path.rstrip("/").rsplit("/", 1)[-1] != "race.php":
         return None
-    params = parse_qs(urlparse(href).query)
+    params = parse_qs(parsed.query)
     race_id = params.get("r", [None])[0]
     return int(race_id) if race_id and race_id.isdigit() else None
 
