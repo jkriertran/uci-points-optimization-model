@@ -1,0 +1,104 @@
+name: Rebuild Completed Race Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run a three-race smoke test or rebuild all 2021-2026 data"
+        required: true
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - full
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uci-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  rebuild-race-data:
+    runs-on: [self-hosted, macOS, ARM64, uci-refresh]
+    timeout-minutes: 360
+
+    env:
+      PYTHON_BIN: /Users/jnk/actions-runners/uci-points-optimization-model/python-3.13/bin/python
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify configuration
+        run: |
+          "$PYTHON_BIN" --version
+          test -n "$FIRECRAWL_API_KEY" || {
+            echo "FIRECRAWL_API_KEY repository secret is required."
+            exit 1
+          }
+
+      - name: Install dependencies
+        run: |
+          "$PYTHON_BIN" -m pip install --upgrade pip
+          "$PYTHON_BIN" -m pip install -r requirements.txt pytest
+
+      - name: Run collector tests
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" -m pytest tests/test_fc_client.py -q
+
+      - name: Smoke-test Firecrawl fallback
+        if: ${{ inputs.mode == 'smoke' }}
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/build_snapshot.py \
+            --years 2026 \
+            --max-races 3 \
+            --max-workers 1 \
+            --out /tmp/race_editions_2026_smoke.csv
+          "$PYTHON_BIN" - <<'PY'
+          import pandas as pd
+          frame = pd.read_csv("/tmp/race_editions_2026_smoke.csv")
+          assert len(frame) == 3, f"Expected 3 smoke rows, found {len(frame)}"
+          assert set(frame["year"]) == {2026}
+          assert frame["race_id"].nunique() == 3
+          assert (frame["startlist_size"] > 0).all()
+          print(frame[["race_id", "race_name", "category", "startlist_size"]].to_string(index=False))
+          PY
+
+      - name: Rebuild 2021-2026 candidate snapshot
+        if: ${{ inputs.mode == 'full' }}
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/build_snapshot.py \
+            --years 2021 2022 2023 2024 2025 2026 \
+            --max-workers 2 \
+            --out /tmp/race_editions_2021_2026_candidate.csv
+
+      - name: Validate and publish snapshot files
+        if: ${{ inputs.mode == 'full' }}
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/validate_completed_race_snapshot.py \
+            --candidate /tmp/race_editions_2021_2026_candidate.csv \
+            --combined-out data/race_editions_snapshot.csv \
+            --training-out data/race_editions_training_2021_2025.csv \
+            --holdout-out data/race_editions_2026_holdout.csv \
+            --report-out data/race_editions_2021_2026_validation.json
+
+      - name: Commit validated rebuild
+        if: ${{ inputs.mode == 'full' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            data/race_editions_snapshot.csv \
+            data/race_editions_training_2021_2025.csv \
+            data/race_editions_2026_holdout.csv \
+            data/race_editions_2021_2026_validation.json
+          if git diff --cached --quiet; then
+            echo "No race-data changes to commit."
+            exit 0
+          fi
+          git commit -m "Rebuild completed race data through 2026"
+          git pull --rebase origin main
+          git push
