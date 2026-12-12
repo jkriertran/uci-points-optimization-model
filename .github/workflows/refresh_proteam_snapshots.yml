@@ -51,6 +51,7 @@ jobs:
           fi
           git add data/proteam_risk_current_snapshot.csv data/proteam_risk_cycle_2026_2028_snapshot.csv
           git commit -m "Refresh latest ProTeam risk snapshots"
+          git pull --rebase origin main
           git push
 
       - name: Open or update refresh failure alert
