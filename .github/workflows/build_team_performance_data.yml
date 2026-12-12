@@ -36,6 +36,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Restore durable checkpoints
+        run: |
+          mkdir -p "$RUNNER_TOOL_CACHE/uci-checkpoints/team-results-v2" data
+          if [ -f "$RUNNER_TOOL_CACHE/uci-checkpoints/team-results-v2/rider_race_results_2026.csv" ]; then cp "$RUNNER_TOOL_CACHE/uci-checkpoints/team-results-v2/rider_race_results_2026.csv" "data/rider_race_results_2026.csv"; fi
+          if [ -f "$RUNNER_TOOL_CACHE/uci-checkpoints/team-results-v2/team_race_collection_status_2026.csv" ]; then cp "$RUNNER_TOOL_CACHE/uci-checkpoints/team-results-v2/team_race_collection_status_2026.csv" "data/team_race_collection_status_2026.csv"; fi
+
       - name: Verify configuration
         run: |
           "$PYTHON_BIN" --version
@@ -80,6 +86,13 @@ jobs:
             --years ${{ inputs.years }} \
             --resume
           cp /tmp/professional_team_ranking_2026.csv data/professional_team_ranking_2026.csv
+
+      - name: Preserve checkpoints after success or failure
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TOOL_CACHE/uci-checkpoints/team-results-v2"
+          if [ -f "data/rider_race_results_2026.csv" ]; then cp "data/rider_race_results_2026.csv" "$RUNNER_TOOL_CACHE/uci-checkpoints/team-results-v2/rider_race_results_2026.csv"; fi
+          if [ -f "data/team_race_collection_status_2026.csv" ]; then cp "data/team_race_collection_status_2026.csv" "$RUNNER_TOOL_CACHE/uci-checkpoints/team-results-v2/team_race_collection_status_2026.csv"; fi
 
       - name: Commit validated outputs
         if: ${{ inputs.mode == 'full' }}

@@ -274,6 +274,7 @@ def validate_team_result_dataset(
     }
     report["valid"] = not (
         missing_rider_columns or missing_team_columns or duplicate_count or invalid_point_count
+        or rider_results.empty or not compared.all() or not reconciled.all()
     )
     return report
 

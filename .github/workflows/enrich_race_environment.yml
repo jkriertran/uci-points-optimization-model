@@ -36,6 +36,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Restore durable checkpoints
+        run: |
+          mkdir -p "$RUNNER_TOOL_CACHE/uci-checkpoints/environment-v2" data
+          if [ -f "$RUNNER_TOOL_CACHE/uci-checkpoints/environment-v2/race_stage_environment_snapshot.csv" ]; then cp "$RUNNER_TOOL_CACHE/uci-checkpoints/environment-v2/race_stage_environment_snapshot.csv" "data/race_stage_environment_snapshot.csv"; fi
+
       - name: Verify configuration
         run: |
           "$PYTHON_BIN" --version
@@ -82,6 +87,12 @@ jobs:
           PYTHONPATH=. "$PYTHON_BIN" scripts/build_race_environment_snapshot.py \
             --years ${{ inputs.years }} \
             --resume
+
+      - name: Preserve checkpoints after success or failure
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TOOL_CACHE/uci-checkpoints/environment-v2"
+          if [ -f "data/race_stage_environment_snapshot.csv" ]; then cp "data/race_stage_environment_snapshot.csv" "$RUNNER_TOOL_CACHE/uci-checkpoints/environment-v2/race_stage_environment_snapshot.csv"; fi
 
       - name: Commit validated environment snapshots
         if: ${{ inputs.mode == 'full' }}

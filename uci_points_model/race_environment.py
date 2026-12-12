@@ -284,7 +284,8 @@ def calculate_parcours_features(record: dict[str, Any]) -> dict[str, Any]:
     climb_score = min(20.0, climb_load)
     summit_score = 10.0 if summit_finish else 0.0
     altitude_score = min(10.0, max(0.0, ((max_altitude_m or 0.0) - 1_000.0) / 150.0))
-    difficulty_score = round(min(100.0, density_score + climb_score + summit_score + altitude_score), 2)
+    difficulty_score = (round(min(100.0, density_score + climb_score + summit_score + altitude_score), 2)
+                        if gain_density is not None else None)
 
     if gain_density is not None:
         confidence = "high" if distance_km is not None and elevation_gain_m is not None else "medium"
@@ -439,6 +440,16 @@ class FirecrawlRaceEnvironmentClient:
         }
         for url in candidates:
             normalized_url = url.casefold()
+            from urllib.parse import urlparse
+            parsed = urlparse(url)
+            parts = parsed.path.strip('/').split('/')
+            expected_slug = re.sub(r'[^a-z0-9]+', '-', race_name.casefold()).strip('-')
+            expected_stage = f'stage-{int(stage_id)}' if stage_id and str(stage_id).isdigit() else 'result'
+            if (parsed.hostname not in {'www.procyclingstats.com', 'procyclingstats.com'}
+                    or len(parts) < 4 or parts[0] != 'race'
+                    or parts[1] != expected_slug or parts[2] != str(year)
+                    or parts[3] != expected_stage):
+                continue
             if "procyclingstats.com/race/" not in normalized_url:
                 continue
             score = 0
@@ -483,6 +494,11 @@ class OpenMeteoClient:
             response.raise_for_status()
             results = response.json().get("results") or []
         if not results:
+            return None
+        # Ambiguous locations require manual resolution, never a first-result guess.
+        if country and str(country).strip().casefold() != 'nan':
+            results = [r for r in results if str(r.get('country', '')).casefold() == str(country).strip().casefold()]
+        if len(results) != 1:
             return None
         result = results[0]
         return {
@@ -709,8 +725,8 @@ def aggregate_race_environment(stage_df: pd.DataFrame) -> pd.DataFrame:
         first = group.iloc[0]
         classes = group["parcours_class"].fillna("unknown").astype(str)
         non_tt = classes[~classes.isin(["itt", "ttt", "unknown"])]
-        total_distance = pd.to_numeric(group["distance_km"], errors="coerce").sum(min_count=1)
-        total_gain = pd.to_numeric(group["elevation_gain_m"], errors="coerce").sum(min_count=1)
+        total_distance = pd.to_numeric(group["distance_km"], errors="coerce").sum(min_count=len(group))
+        total_gain = pd.to_numeric(group["elevation_gain_m"], errors="coerce").sum(min_count=len(group))
         gain_density = (
             float(total_gain) / float(total_distance)
             if pd.notna(total_gain) and pd.notna(total_distance) and float(total_distance) > 0
@@ -718,6 +734,8 @@ def aggregate_race_environment(stage_df: pd.DataFrame) -> pd.DataFrame:
         )
         if len(group) == 1:
             overall_class = str(first.get("parcours_class") or "unknown")
+        elif classes.eq('unknown').any():
+            overall_class = 'unknown'
         elif non_tt.empty:
             overall_class = "mixed" if classes.nunique() > 1 else str(classes.iloc[0])
         elif non_tt.nunique() == 1 and not classes.isin(["itt", "ttt"]).any():
@@ -737,7 +755,7 @@ def aggregate_race_environment(stage_df: pd.DataFrame) -> pd.DataFrame:
             values = pd.to_numeric(group[column], errors="coerce")
             return round(float(values.mean()), 3) if values.notna().any() else None
 
-        denominator = max(1, len(non_tt))
+        denominator = max(1, len(classes[~classes.isin(['itt', 'ttt'])]))
         rows.append(
             {
                 "race_id": int(first["race_id"]),
@@ -796,7 +814,8 @@ def validate_stage_environment(frame: pd.DataFrame) -> dict[str, Any]:
         set(frame.get("parcours_class", pd.Series(dtype=str)).dropna().astype(str)) - PARCOURS_CLASSES
     )
     invalid_scores = int(
-        (~pd.to_numeric(frame.get("parcours_difficulty_score"), errors="coerce").between(0, 100)).sum()
+        (pd.to_numeric(frame.get("parcours_difficulty_score"), errors="coerce").notna()
+         & ~pd.to_numeric(frame.get("parcours_difficulty_score"), errors="coerce").between(0, 100)).sum()
     ) if not frame.empty else 0
     report = {
         "row_count": int(len(frame)),
@@ -809,7 +828,8 @@ def validate_stage_environment(frame: pd.DataFrame) -> dict[str, Any]:
         "weather_known_count": int(frame.get("weather_confidence", pd.Series(dtype=str)).ne("missing").sum()),
     }
     report["valid"] = not (
-        report["missing_columns"]
+        frame.empty
+        or report["missing_columns"]
         or report["duplicate_key_count"]
         or report["invalid_parcours_classes"]
         or report["invalid_difficulty_score_count"]
