@@ -70,6 +70,15 @@ jobs:
               "contains_challenge": "Just a moment" in text or "cf-chl" in html,
               "text_preview": text[:300],
           })
+          for index, row in enumerate(soup.find_all("tr")[:5]):
+              print({
+                  "calendar_row": index,
+                  "cells": [cell.get_text(" ", strip=True) for cell in row.find_all(["th", "td"])],
+                  "links": [
+                      {"text": link.get_text(" ", strip=True), "href": link.get("href", "")}
+                      for link in row.find_all("a", href=True)
+                  ],
+              })
           PY
           PYTHONPATH=. "$PYTHON_BIN" scripts/build_snapshot.py \
             --years 2026 \
