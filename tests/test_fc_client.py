@@ -1,4 +1,11 @@
-from uci_points_model.fc_client import FirstCyclingClient, RaceCalendarEntry
+import pandas as pd
+
+from uci_points_model.fc_client import (
+    FirstCyclingClient,
+    RaceCalendarEntry,
+    _summarize_results,
+    _summarize_startlist,
+)
 
 
 def test_calendar_parser_accepts_absolute_links_and_current_column_order(monkeypatch) -> None:
@@ -244,3 +251,43 @@ def test_firecrawl_retries_rate_limit(monkeypatch) -> None:
     )
 
     assert client.fetch_html("race.php", params={"r": 42}) == "<html>recovered</html>"
+
+
+def test_summaries_accept_multilevel_historical_table_headers() -> None:
+    results_df = pd.DataFrame(
+        [
+            [1, "Winner", "Team A", 20],
+            [2, "Runner-up", "Team B", 10],
+        ],
+        columns=pd.MultiIndex.from_tuples(
+            [
+                ("Result", "Pos"),
+                ("Rider", "Rider"),
+                ("Team", "Team"),
+                ("Points", "UCI"),
+            ]
+        ),
+    )
+    startlist_df = pd.DataFrame(
+        [
+            ["Rider One", 10, 2, 4, 6],
+            ["Rider Two", 8, 1, 2, 5],
+        ],
+        columns=pd.MultiIndex.from_tuples(
+            [
+                ("Rider", "Rider"),
+                ("Career", "Starts"),
+                ("Career", "Wins"),
+                ("Career", "Podium"),
+                ("Career", "Top 10"),
+            ]
+        ),
+    )
+
+    results = _summarize_results(results_df)
+    startlist = _summarize_startlist(startlist_df)
+
+    assert results["winner_points"] == 20.0
+    assert results["total_points"] == 30.0
+    assert startlist["total_startlist_starts"] == 18.0
+    assert startlist["total_startlist_wins"] == 3.0

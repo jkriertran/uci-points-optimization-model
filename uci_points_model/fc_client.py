@@ -325,8 +325,31 @@ def _extract_stage_identifiers(soup: BeautifulSoup) -> list[str]:
     return stage_identifiers
 
 
+def _table_column(frame: pd.DataFrame, column_name: str) -> pd.Series:
+    """Return a table column across flat, duplicate, or multi-level HTML headers."""
+    values: object | None = frame.get(column_name)
+    if values is None:
+        for candidate in frame.columns:
+            labels = candidate if isinstance(candidate, tuple) else (candidate,)
+            normalized = [str(label).strip() for label in labels]
+            if any(
+                label == column_name or label.startswith(f"{column_name}.")
+                for label in normalized
+            ):
+                values = frame.loc[:, candidate]
+                break
+
+    if values is None:
+        return pd.Series(0.0, index=frame.index, dtype=float)
+    if isinstance(values, pd.DataFrame):
+        values = values.iloc[:, -1]
+    if isinstance(values, pd.Series):
+        return values
+    return pd.Series(values, index=frame.index)
+
+
 def _summarize_results(results_df: pd.DataFrame) -> dict[str, float | int]:
-    uci_points = pd.to_numeric(results_df.get("UCI"), errors="coerce").fillna(0)
+    uci_points = pd.to_numeric(_table_column(results_df, "UCI"), errors="coerce").fillna(0)
     finishers = int(len(results_df))
     scoring_places = int((uci_points > 0).sum())
 
@@ -386,30 +409,37 @@ def _combine_event_results(
 
 def _summarize_startlist(startlist_df: pd.DataFrame) -> dict[str, float | int]:
     numeric_columns = ["Starts", "Wins", "Podium", "Top 10"]
-    for column in numeric_columns:
-        startlist_df[column] = pd.to_numeric(startlist_df.get(column), errors="coerce").fillna(0)
-
-    startlist_df["podium_only"] = (startlist_df["Podium"] - startlist_df["Wins"]).clip(lower=0)
-    startlist_df["top10_only"] = (startlist_df["Top 10"] - startlist_df["Podium"]).clip(lower=0)
-    startlist_df["form_score"] = (
-        (5.0 * startlist_df["Wins"])
-        + (2.0 * startlist_df["podium_only"])
-        + (1.0 * startlist_df["top10_only"])
-        + (0.1 * startlist_df["Starts"])
+    metrics_df = pd.DataFrame(
+        {
+            column: pd.to_numeric(
+                _table_column(startlist_df, column), errors="coerce"
+            ).fillna(0)
+            for column in numeric_columns
+        },
+        index=startlist_df.index,
     )
 
-    ordered_scores = startlist_df["form_score"].sort_values(ascending=False).reset_index(drop=True)
+    metrics_df["podium_only"] = (metrics_df["Podium"] - metrics_df["Wins"]).clip(lower=0)
+    metrics_df["top10_only"] = (metrics_df["Top 10"] - metrics_df["Podium"]).clip(lower=0)
+    metrics_df["form_score"] = (
+        (5.0 * metrics_df["Wins"])
+        + (2.0 * metrics_df["podium_only"])
+        + (1.0 * metrics_df["top10_only"])
+        + (0.1 * metrics_df["Starts"])
+    )
+
+    ordered_scores = metrics_df["form_score"].sort_values(ascending=False).reset_index(drop=True)
     top_10_scores = ordered_scores.head(10)
-    startlist_size = int(len(startlist_df))
+    startlist_size = int(len(metrics_df))
 
     return {
         "startlist_size": startlist_size,
-        "experienced_riders": int((startlist_df["form_score"] > 0).sum()),
-        "total_startlist_starts": float(startlist_df["Starts"].sum()),
-        "total_startlist_wins": float(startlist_df["Wins"].sum()),
-        "total_startlist_podiums": float(startlist_df["Podium"].sum()),
-        "total_startlist_top10s": float(startlist_df["Top 10"].sum()),
-        "total_field_form": float(startlist_df["form_score"].sum()),
+        "experienced_riders": int((metrics_df["form_score"] > 0).sum()),
+        "total_startlist_starts": float(metrics_df["Starts"].sum()),
+        "total_startlist_wins": float(metrics_df["Wins"].sum()),
+        "total_startlist_podiums": float(metrics_df["Podium"].sum()),
+        "total_startlist_top10s": float(metrics_df["Top 10"].sum()),
+        "total_field_form": float(metrics_df["form_score"].sum()),
         "top10_field_form": float(top_10_scores.sum()),
         "avg_top10_field_form": float(top_10_scores.mean()) if not top_10_scores.empty else 0.0,
     }
