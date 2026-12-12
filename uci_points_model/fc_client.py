@@ -325,8 +325,31 @@ def _extract_stage_identifiers(soup: BeautifulSoup) -> list[str]:
     return stage_identifiers
 
 
+def _table_column(frame: pd.DataFrame, column_name: str) -> pd.Series:
+    """Return a table column across flat, duplicate, or multi-level HTML headers."""
+    values: object | None = frame.get(column_name)
+    if values is None:
+        for candidate in frame.columns:
+            labels = candidate if isinstance(candidate, tuple) else (candidate,)
+            normalized = [str(label).strip() for label in labels]
+            if any(
+                label == column_name or label.startswith(f"{column_name}.")
+                for label in normalized
+            ):
+                values = frame.loc[:, candidate]
+                break
+
+    if values is None:
+        return pd.Series(0.0, index=frame.index, dtype=float)
+    if isinstance(values, pd.DataFrame):
+        values = values.iloc[:, -1]
+    if isinstance(values, pd.Series):
+        return values
+    return pd.Series(values, index=frame.index)
+
+
 def _summarize_results(results_df: pd.DataFrame) -> dict[str, float | int]:
-    uci_points = pd.to_numeric(results_df.get("UCI"), errors="coerce").fillna(0)
+    uci_points = pd.to_numeric(_table_column(results_df, "UCI"), errors="coerce").fillna(0)
     finishers = int(len(results_df))
     scoring_places = int((uci_points > 0).sum())
 
@@ -387,7 +410,9 @@ def _combine_event_results(
 def _summarize_startlist(startlist_df: pd.DataFrame) -> dict[str, float | int]:
     numeric_columns = ["Starts", "Wins", "Podium", "Top 10"]
     for column in numeric_columns:
-        startlist_df[column] = pd.to_numeric(startlist_df.get(column), errors="coerce").fillna(0)
+        startlist_df[column] = pd.to_numeric(
+            _table_column(startlist_df, column), errors="coerce"
+        ).fillna(0)
 
     startlist_df["podium_only"] = (startlist_df["Podium"] - startlist_df["Wins"]).clip(lower=0)
     startlist_df["top10_only"] = (startlist_df["Top 10"] - startlist_df["Podium"]).clip(lower=0)
