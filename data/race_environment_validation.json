@@ -1,0 +1,19 @@
+{
+  "duplicate_key_count": 0,
+  "error_count": 0,
+  "errors": [],
+  "generated_at_utc": "2026-12-12T15:59:14+00:00",
+  "invalid_difficulty_score_count": 0,
+  "invalid_parcours_classes": [],
+  "missing_columns": [],
+  "missing_race_editions": [],
+  "parcours_known_count": 206,
+  "race_edition_count": 149,
+  "race_output": "data/race_environment_snapshot.csv",
+  "race_row_count": 149,
+  "requested_race_count": 149,
+  "row_count": 370,
+  "stage_output": "data/race_stage_environment_snapshot.csv",
+  "valid": true,
+  "weather_known_count": 109
+}

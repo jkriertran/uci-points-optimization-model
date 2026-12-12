@@ -1,0 +1,150 @@
+race_id,race_name,year,category,race_type,stage_count_enriched,distance_km,elevation_gain_m,elevation_gain_per_km,max_altitude_m,flat_stage_share,rolling_stage_share,hilly_stage_share,mountain_stage_share,high_mountain_stage_share,itt_km,ttt_km,summit_finish_count,parcours_class,parcours_difficulty_score,parcours_confidence,weather_temperature_mean_c,weather_precipitation_mm,weather_wind_speed_mean_kph,weather_wind_gust_max_kph,weather_confidence,parcours_source,weather_source,extracted_at_utc
+28,Paris - Tours,2026,1.Pro,One-day,1,216.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:34:07+00:00
+29,Giro dell'Emilia,2026,1.Pro,One-day,1,197.9,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:33:31+00:00
+32,PostNord Tour of Denmark,2026,2.Pro,Stage race,5,881.5,,,,0.4,0.0,0.2,0.0,0.0,,,0,unknown,,missing,18.433,0.0,12.633,60.8,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:20:35+00:00
+36,Lidl Deutschland Tour,2026,2.Pro,Stage race,5,742.2,,,,0.0,0.0,0.0,0.0,0.0,2.6,,0,unknown,,missing,18.367,24.700000000000003,10.3,49.7,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:19:39+00:00
+37,Tour de Luxembourg,2026,2.Pro,Stage race,5,701.3,,,,0.2,0.2,0.0,0.0,0.0,,,0,unknown,,missing,15.667,1.2,12.767,47.5,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:28:26+00:00
+38,Tour of Austria,2026,2.1,Stage race,5,845.8,,,,0.2,0.0,0.2,0.0,0.0,,,0,unknown,,missing,22.35,2.1,10.85,46.4,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:15:14+00:00
+45,Tour of Britain,2026,2.Pro,Stage race,5,865.7,,,,0.2,0.4,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:29:13+00:00
+48,GP Miguel Indurain,2026,1.Pro,One-day,1,203.9,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:57:29+00:00
+50,Veenendaal Classic,2026,1.1,One-day,1,179.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:09:29+00:00
+56,Scheldeprijs,2026,1.Pro,One-day,1,202.7,,,,1.0,0.0,0.0,0.0,0.0,,,0,flat,,high,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:59:01+00:00
+57,Tour of Oman,2026,2.Pro,Stage race,5,856.3,,,,0.0,0.0,0.2,0.0,0.0,,,0,unknown,,missing,23.3,0.0,7.2,25.9,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:48:31+00:00
+60,Baloise Belgium Tour,2026,2.Pro,Stage race,5,932.1,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,22.962,18.799999999999997,8.812,37.4,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:10:19+00:00
+61,Gran Piemonte,2026,1.Pro,One-day,1,181.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:33:37+00:00
+62,Tour of the Alps,2026,2.Pro,Stage race,5,761.0,,,,0.0,0.2,0.0,0.0,0.0,,,0,unknown,,missing,6.5,1.7,3.4,25.9,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:00:36+00:00
+63,Tour de l'Ain,2026,2.1,Stage race,3,454.2,,,,0.0,0.0,0.3333,0.0,0.0,,,0,unknown,,missing,27.325,0.0,8.425,35.6,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:14:30+00:00
+64,Brussels Cycling Classic,2026,1.Pro,One-day,1,206.3,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:10:27+00:00
+67,Flèche du Sud,2026,2.1,Stage race,5,717.8,,,,0.2,0.2,0.0,0.0,0.0,,,0,unknown,,missing,8.633,14.200000000000001,13.067,53.3,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:04:54+00:00
+68,Memorial Pantani,2026,1.1,One-day,1,192.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:26:52+00:00
+74,Vuelta a Murcia,2026,2.1,Stage race,2,237.7,,,,0.0,0.5,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:51:06+00:00
+77,Brabantse Pijl,2026,1.Pro,One-day,1,162.6,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:57:14+00:00
+83,Trofeo Palma,2026,1.1,One-day,1,158.3,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:48:40+00:00
+84,Kuurne-Brussel-Kuurne,2026,1.Pro,One-day,1,194.9,,,,0.0,1.0,0.0,0.0,0.0,,,0,rolling,,high,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:53:51+00:00
+85,Vuelta a Castilla y León,2026,1.1,One-day,1,190.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:16:29+00:00
+88,Gran Premio del Lazio,2026,1.1,One-day,1,182.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:26:34+00:00
+89,Milano - Torino,2026,1.Pro,One-day,1,174.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:54:07+00:00
+92,GP de Fourmies,2026,1.Pro,One-day,1,200.1,,,,1.0,0.0,0.0,0.0,0.0,,,0,flat,,high,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:25:25+00:00
+93,Lotto Grand Prix de Wallonie,2026,1.Pro,One-day,1,196.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:26:45+00:00
+94,Tour de Vendée,2026,1.1,One-day,1,198.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:35:50+00:00
+95,Japan Cup,2026,1.Pro,One-day,1,144.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:33:52+00:00
+97,GP la Marseillaise,2026,1.1,One-day,1,145.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:47:08+00:00
+100,Trofeo Serra Tramuntana,2026,1.1,One-day,1,154.3,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:31+00:00
+106,Étoile de Bessèges,2026,2.1,Stage race,5,637.5,,,,0.0,0.5,0.0,0.0,0.0,10.3,,0,unknown,,missing,8.35,13.299999999999999,6.25,40.0,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:51:43+00:00
+107,Volta ao Algarve,2026,2.Pro,Stage race,5,673.7,,,,0.0,0.0,0.5,0.0,0.0,19.5,,1,unknown,,missing,12.25,0.0,8.15,41.4,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:50:11+00:00
+109,Giro di Sardegna,2026,2.1,Stage race,5,817.0,,,,0.0,0.4,0.0,0.0,0.0,,,0,unknown,,missing,13.033,0.6,5.967,29.9,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:53:44+00:00
+110,Vuelta a Andalucía,2026,2.Pro,Stage race,5,801.4,,,,0.0,0.4,0.0,0.0,0.0,,,0,mixed,,high,12.85,0.0,10.4,41.8,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:50:51+00:00
+111,Tour des Alpes-Maritimes,2026,1.1,One-day,1,175.4,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling and ProCyclingStats via Firecrawl JSON extraction,nan,2026-12-12T05:47:49+00:00
+112,Trofeo Laigueglia,2026,1.Pro,One-day,1,192.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:57:06+00:00
+114,Coppi e Bartali,2026,2.1,Stage race,5,828.2,,,,0.2,0.0,0.0,0.0,0.0,,,0,unknown,,missing,9.76,0.3,11.14,59.4,medium,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API,2026-12-12T05:52:36+00:00
+116,Ename Samyn Classic,2026,1.1,One-day,1,203.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:52:45+00:00
+121,Faun-Ardèche Classic,2026,1.Pro,One-day,1,187.6,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:55+00:00
+122,Nokere Koerse,2026,1.Pro,One-day,1,186.4,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:54:19+00:00
+123,Bredene Koksijde Classic,2026,1.Pro,One-day,1,203.4,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:51:50+00:00
+125,Cholet Agglo Tour,2026,1.1,One-day,1,197.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:32:12+00:00
+126,NXT Classic,2026,1.1,One-day,1,196.3,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:57:39+00:00
+127,Tour of Magnificent Qinghai,2026,2.Pro,Stage race,8,1328.0,,,,0.125,0.25,0.25,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:16:14+00:00
+128,Tour de Langkawi,2026,2.Pro,Stage race,8,1264.8,,,,0.0,0.25,0.25,0.125,0.0,,,1,unknown,,missing,26.4,27.25,4.862,33.5,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:35:40+00:00
+129,Clasica de Almeria,2026,1.Pro,One-day,1,189.7,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:37+00:00
+132,Tour de Taiwan,2026,2.1,Stage race,5,635.2,,,,0.4,0.2,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:55:14+00:00
+134,Route Adélie de Vitré,2026,1.1,One-day,1,174.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:58:27+00:00
+139,Tour of Hainan,2026,2.Pro,Stage race,5,897.8,,,,0.2,0.2,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:59:45+00:00
+144,Rund um Köln,2026,1.1,One-day,1,191.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:06:09+00:00
+145,Paris - Camembert,2026,1.1,One-day,1,198.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,high,7.8,0.5,6.9,29.5,medium,FirstCycling and ProCyclingStats via Firecrawl JSON extraction,Open-Meteo Historical Weather API,2026-12-12T05:54:32+00:00
+146,GP de Denain,2026,1.Pro,One-day,1,200.4,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:53:02+00:00
+147,Tour du Finistère,2026,1.1,One-day,1,156.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:07:04+00:00
+148,Tro-Bro Leon,2026,1.Pro,One-day,1,202.1,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:09:08+00:00
+149,Giro dell'Appennino,2026,1.1,One-day,1,196.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:57:34+00:00
+152,Tour of Türkiye,2026,2.Pro,Stage race,8,1131.2,,,,0.0,0.125,0.0,0.0,0.0,,,0,unknown,,missing,19.867,0.0,6.4,42.8,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:09:02+00:00
+153,Vuelta a Asturias,2026,2.1,Stage race,4,591.5,,,,0.0,0.5,0.0,0.0,0.0,,,0,unknown,,missing,14.9,7.9,6.85,34.9,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:01:14+00:00
+154,Chrono des Nations,2026,1.1,One-day,1,45.4,,,,0.0,0.0,0.0,0.0,0.0,45.4,,0,itt,,high,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:32:19+00:00
+158,Münsterland Giro,2026,1.Pro,One-day,1,196.6,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:34:01+00:00
+159,Binche-Chimay-Binche,2026,1.1,One-day,1,206.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:32:03+00:00
+160,Coppa Sabatini,2026,1.Pro,One-day,1,197.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,high,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:24:55+00:00
+167,Kamp. van Vlaanderen,2026,1.1,One-day,1,179.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:26:38+00:00
+168,Flandrien 0.0 Classic,2026,1.Pro,One-day,1,196.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:25:04+00:00
+170,Omloop van het Houtland,2026,1.1,One-day,1,189.6,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:27:39+00:00
+171,GP d'Isbergues,2026,1.1,One-day,1,195.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:25:17+00:00
+175,4 Jours de Dunkerque,2026,2.Pro,Stage race,5,868.0,,,,0.4,0.4,0.0,0.0,0.0,,,0,unknown,,missing,17.3,1.3,10.067,42.8,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:02:13+00:00
+180,Grand Prix du Morbihan,2026,1.Pro,One-day,1,190.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:06:02+00:00
+182,Boucles de l'Aulne,2026,1.1,One-day,1,177.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:03:21+00:00
+183,Giro del Veneto,2026,1.Pro,One-day,1,167.0,,,,0.0,1.0,0.0,0.0,0.0,,,0,rolling,,medium,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:33:23+00:00
+187,TPC en Nouvelle-Aquitaine,2026,2.1,Stage race,4,604.2,,,,0.0,0.5,0.0,0.0,0.0,,,0,unknown,,missing,22.55,10.7,10.9,51.5,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:21:11+00:00
+190,Tre Valli Varesine,2026,1.Pro,One-day,1,196.1,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:35:57+00:00
+191,Tour du Limousin,2026,2.1,Stage race,4,719.6,,,,0.0,0.5,0.25,0.0,0.0,,,0,mixed,,medium,23.45,0.0,9.65,36.15,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:21:43+00:00
+192,Vuelta a Burgos,2026,2.Pro,Stage race,5,842.0,,,,0.0,0.2,0.2,0.0,0.0,,,0,unknown,,missing,23.613,0.2,10.575,55.8,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:23:56+00:00
+193,Tour de Wallonie,2026,2.Pro,Stage race,5,891.9,,,,0.0,0.8,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:12:05+00:00
+196,Coppa Bernocchi,2026,1.Pro,One-day,1,178.1,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:32:35+00:00
+197,Volta a Portugal,2026,2.1,Stage race,11,1429.8,,,,0.0,0.4444,0.1111,0.0,0.0,23.9,,0,unknown,,missing,24.92,0.3,8.84,43.6,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:23:09+00:00
+199,GP Gippingen,2026,1.1,One-day,1,173.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,medium,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:10:41+00:00
+202,Circuito de Getxo,2026,1.1,One-day,1,172.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:18:18+00:00
+203,La Polynormande,2026,1.1,One-day,1,168.9,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,medium,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:18:55+00:00
+205,Trofeo Matteotti,2026,1.1,One-day,1,195.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:31:16+00:00
+207,Villafranca de Ordizia,2026,1.1,One-day,1,167.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:16:21+00:00
+211,Tour of Slovenia,2026,2.Pro,Stage race,5,810.7,,,,0.0,0.8,0.0,0.0,0.0,,,0,mixed,,medium,21.4,7.6000000000000005,3.812,27.0,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:13:16+00:00
+212,Route d'Occitanie,2026,2.1,Stage race,3,547.8,,,,0.0,0.6667,0.0,0.0,0.0,,,0,unknown,,missing,25.183,0.85,9.467,41.0,medium,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API,2026-12-12T06:11:27+00:00
+213,ZLM Tour,2026,2.1,Stage race,5,809.6,,,,0.4,0.0,0.0,0.0,0.0,,,0,unknown,,missing,17.833,2.4,15.533,64.4,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:31:55+00:00
+217,Région Pays de la Loire Tour,2026,2.Pro,Stage race,4,719.5,,,,0.0,0.5,0.0,0.0,0.0,,,0,unknown,,missing,18.1,0.0,9.3,28.1,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:58:55+00:00
+231,Circuit Franco-Belge,2026,1.Pro,One-day,1,195.6,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:10:35+00:00
+242,Tour of Taihu Lake,2026,2.1,Stage race,5,588.4,,,,0.4,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:31:06+00:00
+250,Tour of Estonia,2026,2.1,Stage race,3,361.0,,,,0.0,0.0,0.0,0.0,0.0,1.0,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:12:33+00:00
+258,Sibiu Cycling Tour,2026,2.1,Stage race,5,609.9,,,,0.2,0.0,0.0,0.2,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:13:57+00:00
+259,Arctic Race of Norway,2026,2.Pro,Stage race,4,698.9,,,,0.0,0.5,0.0,0.0,0.0,,,0,unknown,,missing,13.0,8.8,10.3,36.7,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:17:06+00:00
+260,La Roue Tourangelle,2026,1.1,One-day,1,201.0,,,,1.0,0.0,0.0,0.0,0.0,,,0,flat,,medium,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:53:58+00:00
+262,Coppa Agostoni,2026,1.1,One-day,1,163.4,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,high,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:32:26+00:00
+263,GP Industria & Artigianato,2026,1.Pro,One-day,1,196.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:25:11+00:00
+265,Philadelphia Classic,2026,1.1,One-day,1,194.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:19:48+00:00
+271,Trofeo Calvià,2026,1.1,One-day,1,148.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:27+00:00
+274,Trofeo Andratx - Pollença,2026,1.1,One-day,1,147.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,high,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:20+00:00
+319,Volta Comunitat Valenciana,2026,2.Pro,Stage race,5,601.7,,,,0.2,0.2,0.0,0.0,0.0,,,0,unknown,,missing,11.9,4.5,15.167,58.0,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:49:29+00:00
+343,Boucles de la Mayenne,2026,2.Pro,Stage race,4,540.6,,,,0.0,0.0,0.0,0.0,0.0,5.4,,0,unknown,,missing,17.3,0.1,10.8,30.6,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:03:51+00:00
+349,Heistse Pijl,2026,1.1,One-day,1,187.5,,,,0.0,1.0,0.0,0.0,0.0,,,0,rolling,,medium,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:10:54+00:00
+380,Okolo Slovenska,2026,2.1,Stage race,5,889.7,,,,0.0,0.2,0.4,0.0,0.0,,,0,unknown,,missing,12.283,6.7,5.967,43.2,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:27:30+00:00
+411,Clàssica Comunitat Valenciana 1969,2026,1.1,One-day,1,185.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:10+00:00
+432,Faun Drome Classic,2026,1.Pro,One-day,1,185.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:52:51+00:00
+437,Ronde van Limburg,2026,1.1,One-day,1,178.6,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,medium,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:58:20+00:00
+444,Gooikse Pijl,2026,1.1,One-day,1,195.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:26:26+00:00
+450,Tour du Rwanda,2026,2.1,Stage race,8,977.8,,,,0.125,0.375,0.0,0.0,0.0,,,0,unknown,,missing,17.2,10.3,2.3,22.0,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:56:15+00:00
+507,Tour of Thailand,2026,2.1,Stage race,6,816.6,,,,0.3333,0.3333,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:56:59+00:00
+513,Tour of Hellas,2026,2.1,Stage race,5,863.8,,,,0.0,0.2,0.2,0.0,0.0,,,0,unknown,,missing,17.317,1.1,5.05,39.6,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:07:52+00:00
+537,Circuit de Wallonie,2026,1.1,One-day,1,191.1,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling and ProCyclingStats via Firecrawl JSON extraction,nan,2026-12-12T06:04:04+00:00
+539,Grand Prix Criquielion,2026,1.1,One-day,1,205.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:05:56+00:00
+752,Giro d'Abruzzo,2026,2.1,Stage race,4,639.0,,,,0.0,0.25,0.0,0.0,0.0,,,0,unknown,,missing,20.1,2.7,6.4,50.8,medium,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API,2026-12-12T06:26:05+00:00
+765,Tour de Hongrie,2026,2.Pro,Stage race,5,763.5,,,,0.4,0.0,0.0,0.0,0.0,,,0,unknown,,missing,12.433,16.8,16.933,69.8,missing,FirstCycling and ProCyclingStats via Firecrawl JSON extraction; FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:06:55+00:00
+773,CRO Race,2026,2.Pro,Stage race,6,940.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,17.2,0.0,10.45,39.05,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:24:47+00:00
+868,AlUla Tour,2026,2.Pro,Stage race,5,787.4,,,,0.0,0.4,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling and ProCyclingStats via Firecrawl JSON extraction; FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:45:58+00:00
+949,Paris-Chauny,2026,1.1,One-day,1,203.6,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:27:46+00:00
+996,Muur Classic Geraardsbergen,2026,1.1,One-day,1,179.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,high,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:11:05+00:00
+1159,Giro di Campania,2026,1.1,One-day,1,192.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:26:20+00:00
+1285,Tour du Jura,2026,1.1,One-day,1,185.1,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:59:09+00:00
+2729,GP Jean-Pierre Monseré,2026,1.1,One-day,1,203.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:52:57+00:00
+3277,GP Anicolor,2026,2.1,Stage race,3,517.8,,,,0.0,0.3333,0.0,0.0,0.0,,,0,unknown,,missing,15.067,11.600000000000001,7.767,42.1,medium,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API,2026-12-12T06:05:21+00:00
+4008,GP Beiras e Serra da Estrela,2026,2.1,Stage race,3,553.7,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,23.1,0.0,9.2,37.8,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:05:48+00:00
+4025,Giro della Toscana,2026,1.1,One-day,1,189.4,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:26:14+00:00
+4396,Tour de La Provence,2026,2.1,Stage race,3,538.1,,,,0.0,0.3333,0.0,0.0,0.0,,,0,unknown,,missing,7.5,22.0,20.8,82.1,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:47:37+00:00
+7660,Famenne Ardenne Classic,2026,1.1,One-day,1,187.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:04:14+00:00
+8499,Hong Kong Cyclothon,2026,1.1,One-day,1,99.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:33:45+00:00
+10204,Antwerp Port Epic,2026,1.1,One-day,1,195.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:02:22+00:00
+13188,Mercan'Tour Classic Alpes-Maritimes,2026,1.1,One-day,1,152.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:10:59+00:00
+15075,Classic Grand Besançon Doubs,2026,1.1,One-day,1,175.7,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:57:19+00:00
+15208,Veneto Classic,2026,1.Pro,One-day,1,158.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:36:04+00:00
+15209,Czech Tour,2026,2.Pro,Stage race,4,646.1,,,,0.0,0.25,0.25,0.0,0.0,,,1,unknown,,missing,20.2,0.4,12.0,49.0,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:18:47+00:00
+16519,Clásica Jaén,2026,1.1,One-day,1,169.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,medium,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:48+00:00
+16526,O Gran Camiño,2026,2.1,Stage race,5,632.3,,,,0.2,0.4,0.2,0.0,0.0,,,0,mixed,,medium,13.8,0.0,5.2,35.6,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T05:58:13+00:00
+16539,Tour of Binzhou,2026,1.1,One-day,1,161.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:28:34+00:00
+18945,Tour de Kyushu,2026,2.1,Stage race,3,395.9,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,21.0,0.3,4.4,25.6,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:34:34+00:00
+18946,Muscat Classic,2026,1.Pro,One-day,1,176.2,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:47:15+00:00
+18947,Figueira Champions Classic,2026,1.Pro,One-day,1,177.8,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:47:02+00:00
+18948,Andorra MoraBanc Clàssica,2026,1.1,One-day,1,125.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,medium,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:09:34+00:00
+18951,China Xizang Trans-Himalaya,2026,2.1,Stage race,5,558.8,,,,0.0,0.0,0.2,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:18:12+00:00
+20780,Tour of Huangshan,2026,2.1,Stage race,3,362.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:29:39+00:00
+20781,Tour of Istanbul,2026,2.1,Stage race,4,374.2,,,,0.3333,0.0,0.0,0.0,0.0,7.5,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:30:18+00:00
+21999,Classic Var,2026,1.1,One-day,1,176.6,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:44+00:00
+22014,Clásica Terres de l´Ebre,2026,1.1,One-day,1,175.5,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:51:56+00:00
+22183,Gran Premio Castellón,2026,1.1,One-day,1,171.7,,,,0.0,0.0,0.0,0.0,0.0,,,0,mixed,,low,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:13+00:00
+24917,Classique Dunkerque,2026,1.Pro,One-day,1,202.7,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T06:04:08+00:00
+24921,Eneco Tour,2026,2.1,Stage race,6,555.3,,,,0.5,0.25,0.25,0.0,0.0,16.7,,0,mixed,,medium,15.3,0.0,12.6,34.9,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:33:17+00:00
+24922,Classica Camp de Morvedre,2026,1.1,One-day,1,163.4,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:46:05+00:00
+27600,Baku-Khankendi Azerbaijan,2026,2.1,Stage race,5,847.7,,,,0.0,0.6,0.0,0.0,0.0,,,0,unknown,,missing,21.133,1.7,9.267,44.6,missing,FirstCycling via Firecrawl JSON extraction,Open-Meteo Historical Weather API; nan,2026-12-12T06:03:13+00:00
+27602,Visit South Aegean GP,2026,1.1,One-day,1,156.4,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:48:49+00:00
+27604,Region on Dodecanese GP,2026,1.1,One-day,1,151.0,,,,0.0,0.0,0.0,0.0,0.0,,,0,unknown,,missing,,,,,missing,FirstCycling via Firecrawl JSON extraction,nan,2026-12-12T05:54:40+00:00
