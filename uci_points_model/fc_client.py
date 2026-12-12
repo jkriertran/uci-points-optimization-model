@@ -2,14 +2,17 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from io import StringIO
+import os
 from typing import Iterable
 from urllib.parse import parse_qs, urljoin, urlparse
 
 import cloudscraper
 import pandas as pd
+import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://firstcycling.com/"
+FIRECRAWL_SCRAPE_URL = "https://api.firecrawl.dev/v2/scrape"
 TARGET_CATEGORIES = ("1.Pro", "2.Pro", "1.1", "2.1")
 PLANNING_CALENDAR_CATEGORIES = ("1.UWT", "2.UWT", "1.Pro", "2.Pro", "1.1", "2.1", "1.2", "2.2")
 
@@ -27,8 +30,9 @@ class RaceCalendarEntry:
 class FirstCyclingClient:
     """Small FirstCycling scraper tailored to the UCI points model."""
 
-    def __init__(self, timeout: int = 45) -> None:
+    def __init__(self, timeout: int = 45, firecrawl_api_key: str | None = None) -> None:
         self.timeout = timeout
+        self.firecrawl_api_key = firecrawl_api_key or os.getenv("FIRECRAWL_API_KEY")
         self.scraper = cloudscraper.create_scraper(
             browser={"browser": "chrome", "platform": "darwin", "desktop": True}
         )
@@ -36,8 +40,32 @@ class FirstCyclingClient:
     def fetch_html(self, path: str, params: dict[str, str | int] | None = None) -> str:
         url = urljoin(BASE_URL, path)
         response = self.scraper.get(url, params=params, timeout=self.timeout)
+        if response.status_code in {401, 403, 429} and self.firecrawl_api_key:
+            return self._fetch_html_via_firecrawl(response.url)
         response.raise_for_status()
         return response.text
+
+    def _fetch_html_via_firecrawl(self, url: str) -> str:
+        response = requests.post(
+            FIRECRAWL_SCRAPE_URL,
+            headers={
+                "Authorization": f"Bearer {self.firecrawl_api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "url": url,
+                "formats": ["html"],
+                "onlyMainContent": False,
+            },
+            timeout=max(self.timeout, 180),
+        )
+        response.raise_for_status()
+        payload = response.json()
+        data = payload.get("data", payload)
+        html = data.get("html") if isinstance(data, dict) else None
+        if not html:
+            raise ValueError(f"Firecrawl returned no HTML for {url}")
+        return str(html)
 
     def get_calendar_entries(
         self,
