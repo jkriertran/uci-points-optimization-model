@@ -176,3 +176,71 @@ def test_fetch_html_keeps_direct_response_when_available(monkeypatch) -> None:
     monkeypatch.setattr(client.scraper, "get", lambda *args, **kwargs: DirectResponse())
 
     assert client.fetch_html("race.php", params={"r": 42, "y": 2026}) == "<html>direct</html>"
+
+
+def test_force_firecrawl_skips_direct_request(monkeypatch) -> None:
+    class FirecrawlResponse:
+        status_code = 200
+        headers: dict[str, str] = {}
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict[str, object]:
+            return {"data": {"rawHtml": "<html>forced</html>"}}
+
+    client = FirstCyclingClient(
+        firecrawl_api_key="test-key",
+        force_firecrawl=True,
+    )
+    monkeypatch.setattr(
+        client.scraper,
+        "get",
+        lambda *args, **kwargs: (_ for _ in ()).throw(
+            AssertionError("direct FirstCycling request should not run")
+        ),
+    )
+    captured: dict[str, object] = {}
+
+    def fake_post(url: str, **kwargs: object) -> FirecrawlResponse:
+        captured["payload"] = kwargs["json"]
+        return FirecrawlResponse()
+
+    monkeypatch.setattr("uci_points_model.fc_client.requests.post", fake_post)
+
+    html = client.fetch_html("race.php", params={"r": 42, "y": 2026})
+
+    assert html == "<html>forced</html>"
+    assert captured["payload"]["url"] == "https://firstcycling.com/race.php?r=42&y=2026"
+
+
+def test_firecrawl_retries_rate_limit(monkeypatch) -> None:
+    class RateLimitedResponse:
+        status_code = 429
+        headers = {"Retry-After": "0"}
+
+        def raise_for_status(self) -> None:
+            raise AssertionError("retryable response should retry before raising")
+
+    class SuccessResponse:
+        status_code = 200
+        headers: dict[str, str] = {}
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict[str, object]:
+            return {"data": {"rawHtml": "<html>recovered</html>"}}
+
+    responses = iter([RateLimitedResponse(), SuccessResponse()])
+    client = FirstCyclingClient(
+        firecrawl_api_key="test-key",
+        force_firecrawl=True,
+        max_firecrawl_attempts=2,
+    )
+    monkeypatch.setattr(
+        "uci_points_model.fc_client.requests.post",
+        lambda *args, **kwargs: next(responses),
+    )
+
+    assert client.fetch_html("race.php", params={"r": 42}) == "<html>recovered</html>"
