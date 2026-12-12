@@ -88,3 +88,57 @@ def test_build_race_edition_record_rolls_stage_points_into_stage_races(monkeypat
     assert record["stage_pages_parsed"] == 2
     assert record["stage_pages_missing"] == 0
     assert record["stage_points_share"] == 38.0 / 68.0
+
+
+def test_fetch_html_uses_firecrawl_after_block(monkeypatch) -> None:
+    class DirectResponse:
+        status_code = 403
+        url = "https://firstcycling.com/race.php?r=42&y=2026"
+        text = "blocked"
+
+        def raise_for_status(self) -> None:
+            raise AssertionError("direct response should fall back before raise_for_status")
+
+    class FirecrawlResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict[str, object]:
+            return {"success": True, "data": {"html": "<html><body>ok</body></html>"}}
+
+    client = FirstCyclingClient(firecrawl_api_key="test-key")
+    monkeypatch.setattr(client.scraper, "get", lambda *args, **kwargs: DirectResponse())
+
+    captured: dict[str, object] = {}
+
+    def fake_post(url: str, **kwargs: object) -> FirecrawlResponse:
+        captured["url"] = url
+        captured.update(kwargs)
+        return FirecrawlResponse()
+
+    monkeypatch.setattr("uci_points_model.fc_client.requests.post", fake_post)
+
+    html = client.fetch_html("race.php", params={"r": 42, "y": 2026})
+
+    assert html == "<html><body>ok</body></html>"
+    assert captured["url"] == "https://api.firecrawl.dev/v2/scrape"
+    assert captured["json"] == {
+        "url": "https://firstcycling.com/race.php?r=42&y=2026",
+        "formats": ["html"],
+        "onlyMainContent": False,
+    }
+
+
+def test_fetch_html_keeps_direct_response_when_available(monkeypatch) -> None:
+    class DirectResponse:
+        status_code = 200
+        url = "https://firstcycling.com/race.php?r=42&y=2026"
+        text = "<html>direct</html>"
+
+        def raise_for_status(self) -> None:
+            return None
+
+    client = FirstCyclingClient(firecrawl_api_key="test-key")
+    monkeypatch.setattr(client.scraper, "get", lambda *args, **kwargs: DirectResponse())
+
+    assert client.fetch_html("race.php", params={"r": 42, "y": 2026}) == "<html>direct</html>"
