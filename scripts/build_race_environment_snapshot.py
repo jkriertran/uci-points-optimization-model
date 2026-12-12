@@ -212,6 +212,10 @@ def main() -> None:
 
     stage_df = pd.read_csv(stage_path, low_memory=False) if stage_path.exists() else pd.DataFrame()
     report = validate_stage_environment(stage_df)
+    expected = {(int(r['race_id']), int(r['year'])) for r in races}
+    observed = set(zip(stage_df.get('race_id', []), stage_df.get('year', [])))
+    report['missing_race_editions'] = sorted(expected - observed)
+    report['valid'] = report['valid'] and not report['missing_race_editions'] and not errors
     race_df = aggregate_race_environment(stage_df)
     race_path = Path(args.race_out)
     race_path.parent.mkdir(parents=True, exist_ok=True)
