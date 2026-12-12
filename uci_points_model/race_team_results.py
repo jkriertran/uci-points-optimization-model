@@ -64,6 +64,8 @@ COLLECTION_STATUS_COLUMNS = [
     "expected_result_pages",
     "parsed_result_pages",
     "missing_result_pages",
+    "non_scoring_result_pages",
+    "non_scoring_notes",
     "collection_status",
     "error",
     "checked_at_utc",

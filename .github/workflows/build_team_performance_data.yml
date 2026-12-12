@@ -79,6 +79,10 @@ jobs:
             --status-out /tmp/team_race_collection_status_2026_smoke.csv \
             --report-out /tmp/team_race_results_validation_2026_smoke.json
 
+      - name: Repair incomplete historical comparison
+        if: ${{ inputs.mode == 'full' }}
+        run: PYTHONPATH=. "$PYTHON_BIN" scripts/repair_dunkirk_snapshot.py
+
       - name: Collect full team performance data
         if: ${{ inputs.mode == 'full' }}
         run: |
@@ -100,6 +104,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add \
+            data/race_editions_snapshot.csv \
+            data/race_editions_2026_holdout.csv \
+            data/race_results_repair_2026.json \
             data/professional_team_ranking_2026.csv \
             data/rider_race_results_2026.csv \
             data/team_race_points_2026.csv \

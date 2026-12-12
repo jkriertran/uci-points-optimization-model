@@ -68,6 +68,7 @@ WORKSPACE_OPTIONS = [
     "Backtest & Calibration",
     "ProTeam Risk Monitor",
     "Team Calendar EV",
+    "Team Performance & Environment",
     "Data Sources",
 ]
 TEAM_EV_BUILD_COMMAND = """python scripts/build_team_calendar_ev.py \\
@@ -3223,6 +3224,10 @@ def main() -> None:
 
     if selected_workspace == "Team Calendar EV":
         render_team_calendar_ev_workspace()
+
+    if selected_workspace == "Team Performance & Environment":
+        from uci_points_model.performance_workspace import render_performance_workspace
+        render_performance_workspace()
 
     if selected_workspace == "Data Sources":
         render_data_sources_tab(
