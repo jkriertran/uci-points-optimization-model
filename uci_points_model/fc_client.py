@@ -54,15 +54,16 @@ class FirstCyclingClient:
             },
             json={
                 "url": url,
-                "formats": ["html"],
+                "formats": ["rawHtml"],
                 "onlyMainContent": False,
+                "proxy": "enhanced",
             },
             timeout=max(self.timeout, 180),
         )
         response.raise_for_status()
         payload = response.json()
         data = payload.get("data", payload)
-        html = data.get("html") if isinstance(data, dict) else None
+        html = data.get("rawHtml") if isinstance(data, dict) else None
         if not html:
             raise ValueError(f"Firecrawl returned no HTML for {url}")
         return str(html)
