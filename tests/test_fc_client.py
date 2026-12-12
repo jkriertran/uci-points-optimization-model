@@ -104,7 +104,7 @@ def test_fetch_html_uses_firecrawl_after_block(monkeypatch) -> None:
             return None
 
         def json(self) -> dict[str, object]:
-            return {"success": True, "data": {"html": "<html><body>ok</body></html>"}}
+            return {"success": True, "data": {"rawHtml": "<html><body>ok</body></html>"}}
 
     client = FirstCyclingClient(firecrawl_api_key="test-key")
     monkeypatch.setattr(client.scraper, "get", lambda *args, **kwargs: DirectResponse())
@@ -124,8 +124,9 @@ def test_fetch_html_uses_firecrawl_after_block(monkeypatch) -> None:
     assert captured["url"] == "https://api.firecrawl.dev/v2/scrape"
     assert captured["json"] == {
         "url": "https://firstcycling.com/race.php?r=42&y=2026",
-        "formats": ["html"],
+        "formats": ["rawHtml"],
         "onlyMainContent": False,
+        "proxy": "enhanced",
     }
 
 
