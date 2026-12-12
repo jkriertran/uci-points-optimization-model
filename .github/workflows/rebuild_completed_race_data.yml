@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Run a three-race smoke test or rebuild all 2021-2026 data"
+        description: "Smoke test, recover skipped races, or rebuild all 2021-2026 data"
         required: true
         default: smoke
         type: choice
         options:
           - smoke
+          - recover
           - full
 
 permissions:
@@ -103,8 +104,20 @@ jobs:
             --max-workers 2 \
             --out /tmp/race_editions_2021_2026_candidate.csv
 
+      - name: Recover skipped race editions through Firecrawl
+        if: ${{ inputs.mode == 'recover' }}
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/recover_missing_race_editions.py \
+            --snapshot data/race_editions_snapshot.csv \
+            --candidate-out /tmp/race_editions_2021_2026_candidate.csv \
+            --report-out data/race_editions_2021_2026_recovery.json \
+            --expected-missing 50 \
+            --minimum-recovered 1 \
+            --attempts 3 \
+            --delay-seconds 2
+
       - name: Validate and publish snapshot files
-        if: ${{ inputs.mode == 'full' }}
+        if: ${{ inputs.mode == 'full' || inputs.mode == 'recover' }}
         run: |
           PYTHONPATH=. "$PYTHON_BIN" scripts/validate_completed_race_snapshot.py \
             --candidate /tmp/race_editions_2021_2026_candidate.csv \
@@ -114,7 +127,7 @@ jobs:
             --report-out data/race_editions_2021_2026_validation.json
 
       - name: Commit validated rebuild
-        if: ${{ inputs.mode == 'full' }}
+        if: ${{ inputs.mode == 'full' || inputs.mode == 'recover' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -123,10 +136,13 @@ jobs:
             data/race_editions_training_2021_2025.csv \
             data/race_editions_2026_holdout.csv \
             data/race_editions_2021_2026_validation.json
+          if [[ -f data/race_editions_2021_2026_recovery.json ]]; then
+            git add --force data/race_editions_2021_2026_recovery.json
+          fi
           if git diff --cached --quiet; then
             echo "No race-data changes to commit."
             exit 0
           fi
-          git commit -m "Rebuild completed race data through 2026"
+          git commit -m "Update completed race data through 2026"
           git pull --rebase origin main
           git push

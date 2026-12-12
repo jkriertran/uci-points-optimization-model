@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from io import StringIO
 import os
+import threading
+import time
 from typing import Iterable
 from urllib.parse import parse_qs, urljoin, urlparse
 
@@ -30,15 +32,34 @@ class RaceCalendarEntry:
 class FirstCyclingClient:
     """Small FirstCycling scraper tailored to the UCI points model."""
 
-    def __init__(self, timeout: int = 45, firecrawl_api_key: str | None = None) -> None:
+    def __init__(
+        self,
+        timeout: int = 45,
+        firecrawl_api_key: str | None = None,
+        *,
+        force_firecrawl: bool = False,
+        max_firecrawl_attempts: int = 3,
+        firecrawl_delay_seconds: float = 0.0,
+    ) -> None:
         self.timeout = timeout
         self.firecrawl_api_key = firecrawl_api_key or os.getenv("FIRECRAWL_API_KEY")
+        self.force_firecrawl = force_firecrawl
+        self.max_firecrawl_attempts = max(1, max_firecrawl_attempts)
+        self.firecrawl_delay_seconds = max(0.0, firecrawl_delay_seconds)
+        self._firecrawl_lock = threading.Lock()
+        self._last_firecrawl_request_at = 0.0
         self.scraper = cloudscraper.create_scraper(
             browser={"browser": "chrome", "platform": "darwin", "desktop": True}
         )
 
     def fetch_html(self, path: str, params: dict[str, str | int] | None = None) -> str:
         url = urljoin(BASE_URL, path)
+        prepared_url = requests.Request("GET", url, params=params).prepare().url or url
+        if self.force_firecrawl:
+            if not self.firecrawl_api_key:
+                raise ValueError("FIRECRAWL_API_KEY is required when force_firecrawl is enabled")
+            return self._fetch_html_via_firecrawl(prepared_url)
+
         response = self.scraper.get(url, params=params, timeout=self.timeout)
         if response.status_code in {401, 403, 429} and self.firecrawl_api_key:
             return self._fetch_html_via_firecrawl(response.url)
@@ -46,27 +67,59 @@ class FirstCyclingClient:
         return response.text
 
     def _fetch_html_via_firecrawl(self, url: str) -> str:
-        response = requests.post(
-            FIRECRAWL_SCRAPE_URL,
-            headers={
-                "Authorization": f"Bearer {self.firecrawl_api_key}",
-                "Content-Type": "application/json",
-            },
-            json={
-                "url": url,
-                "formats": ["rawHtml"],
-                "onlyMainContent": False,
-                "proxy": "enhanced",
-            },
-            timeout=max(self.timeout, 180),
-        )
-        response.raise_for_status()
-        payload = response.json()
-        data = payload.get("data", payload)
-        html = data.get("rawHtml") if isinstance(data, dict) else None
-        if not html:
-            raise ValueError(f"Firecrawl returned no HTML for {url}")
-        return str(html)
+        retryable_statuses = {429, 500, 502, 503, 504}
+        last_error: Exception | None = None
+
+        for attempt in range(self.max_firecrawl_attempts):
+            self._wait_for_firecrawl_slot()
+            response = requests.post(
+                FIRECRAWL_SCRAPE_URL,
+                headers={
+                    "Authorization": f"Bearer {self.firecrawl_api_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "url": url,
+                    "formats": ["rawHtml"],
+                    "onlyMainContent": False,
+                    "proxy": "enhanced",
+                },
+                timeout=max(self.timeout, 180),
+            )
+            status_code = int(getattr(response, "status_code", 200))
+            if status_code in retryable_statuses and attempt + 1 < self.max_firecrawl_attempts:
+                retry_after = _parse_retry_after(getattr(response, "headers", {}).get("Retry-After"))
+                time.sleep(retry_after if retry_after is not None else 2 ** attempt)
+                continue
+
+            try:
+                response.raise_for_status()
+                payload = response.json()
+                data = payload.get("data", payload)
+                html = data.get("rawHtml") if isinstance(data, dict) else None
+                if html:
+                    return str(html)
+                last_error = ValueError(f"Firecrawl returned no HTML for {url}")
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+
+            if attempt + 1 < self.max_firecrawl_attempts:
+                time.sleep(2 ** attempt)
+
+        if last_error is not None:
+            raise last_error
+        raise ValueError(f"Firecrawl failed to fetch {url}")
+
+    def _wait_for_firecrawl_slot(self) -> None:
+        if self.firecrawl_delay_seconds <= 0:
+            return
+
+        with self._firecrawl_lock:
+            elapsed = time.monotonic() - self._last_firecrawl_request_at
+            wait_seconds = self.firecrawl_delay_seconds - elapsed
+            if wait_seconds > 0:
+                time.sleep(wait_seconds)
+            self._last_firecrawl_request_at = time.monotonic()
 
     def get_calendar_entries(
         self,
@@ -209,6 +262,13 @@ class FirstCyclingClient:
             aggregate["stage_total_points"] += stage_results["total_points"]
 
         return aggregate
+
+
+def _parse_retry_after(value: object) -> float | None:
+    try:
+        return max(0.0, float(value))
+    except (TypeError, ValueError):
+        return None
 
 
 def _extract_race_id(href: str) -> int | None:
