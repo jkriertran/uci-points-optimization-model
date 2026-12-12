@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-12-12T02:13:49.985766+00:00",
+  "candidate_path": "/tmp/race_editions_2021_2026_candidate.csv",
+  "row_count": 789,
+  "training_row_count": 640,
+  "holdout_row_count": 149,
+  "year_counts": {
+    "2021": 111,
+    "2022": 124,
+    "2023": 137,
+    "2024": 133,
+    "2025": 135,
+    "2026": 149
+  },
+  "duplicate_key_rows": 0,
+  "missing_stage_pages": 11,
+  "total_stage_pages": 1374,
+  "missing_stage_page_rate": 0.008005822416302766,
+  "core_null_counts": {}
+}

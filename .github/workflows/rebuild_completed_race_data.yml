@@ -118,7 +118,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
+          git add --force \
             data/race_editions_snapshot.csv \
             data/race_editions_training_2021_2025.csv \
             data/race_editions_2026_holdout.csv \
