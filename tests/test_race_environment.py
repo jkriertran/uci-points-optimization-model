@@ -7,6 +7,7 @@ from uci_points_model.race_environment import (
     aggregate_race_environment,
     calculate_parcours_features,
     date_label_to_iso,
+    merge_course_extractions,
     validate_stage_environment,
 )
 
@@ -97,3 +98,28 @@ def test_date_label_and_validation() -> None:
     report = validate_stage_environment(frame)
     assert not report["valid"]
     assert report["missing_columns"]
+
+
+def test_merge_course_extractions_fills_only_missing_values() -> None:
+    primary = {
+        "distance_km": 180.0,
+        "elevation_gain_m": None,
+        "source_profile_class": "unknown",
+        "evidence": "FirstCycling lists 180 km.",
+    }
+    fallback = {
+        "distance_km": 181.0,
+        "elevation_gain_m": 3_200,
+        "source_profile_class": "hilly",
+        "evidence": "PCS lists 3,200 vertical metres.",
+    }
+    merged = merge_course_extractions(
+        primary,
+        fallback,
+        fallback_url="https://www.procyclingstats.com/race/example/2026/result",
+    )
+    assert merged["distance_km"] == 180.0
+    assert merged["elevation_gain_m"] == 3_200
+    assert merged["source_profile_class"] == "hilly"
+    assert "FirstCycling" in merged["evidence"]
+    assert "PCS" in merged["evidence"]

@@ -24,6 +24,7 @@ from uci_points_model.race_environment import (
     build_firstcycling_url,
     date_label_to_iso,
     enrich_weather,
+    merge_course_extractions,
     normalize_extraction,
     validate_stage_environment,
 )
@@ -139,6 +140,35 @@ def main() -> None:
             )
             try:
                 raw = firecrawl.extract(url)
+                initial_record = normalize_extraction(
+                    raw,
+                    race=race,
+                    stage_id=str(stage_id),
+                    source_url=url,
+                )
+                if initial_record.get("parcours_class") == "unknown":
+                    try:
+                        fallback_url = firecrawl.discover_procyclingstats_url(
+                            str(race["race_name"]), year, str(stage_id)
+                        )
+                        if fallback_url:
+                            fallback = firecrawl.extract(fallback_url)
+                            raw = merge_course_extractions(
+                                raw,
+                                fallback,
+                                fallback_url=fallback_url,
+                            )
+                            url = f"{url}; {fallback_url}"
+                    except Exception as exc:  # noqa: BLE001
+                        errors.append(
+                            {
+                                "race_id": race_id,
+                                "year": year,
+                                "stage_id": str(stage_id),
+                                "error_type": "parcours_fallback",
+                                "error": str(exc),
+                            }
+                        )
                 record = normalize_extraction(
                     raw,
                     race=race,
