@@ -48,7 +48,9 @@ def main() -> None:
 
     print("Tracked team build summary:")
     for outcome in outcomes:
-        if outcome.success:
+        if outcome.success and outcome.fallback_used:
+            print(f"SUCCESS {outcome.team_slug} (saved snapshot fallback: {outcome.warning})")
+        elif outcome.success:
             print(f"SUCCESS {outcome.team_slug}")
         else:
             print(f"FAILED {outcome.team_slug}: {outcome.error}")

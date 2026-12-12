@@ -113,6 +113,8 @@ class TeamBuildOutcome:
     success: bool
     error: str = ""
     paths: TeamCalendarArtifactPaths | None = None
+    fallback_used: bool = False
+    warning: str = ""
 
 
 def load_tracked_team_configs(
@@ -312,6 +314,8 @@ def build_tracked_team_calendar_ev(
     docs_source_bundle: TeamCalendarEvArtifacts | None = None
 
     for team in selected_teams:
+        fallback_used = False
+        warning = ""
         try:
             bundle = build_bundle_fn(
                 team,
@@ -319,18 +323,45 @@ def build_tracked_team_calendar_ev(
                 as_of_date=as_of_date,
                 refresh_calendar=True,
             )
-            bundle_writer(bundle, write_changelog=True, write_shared_docs=False)
-            if docs_source_bundle is None:
-                docs_source_bundle = bundle
-            outcomes.append(TeamBuildOutcome(team_slug=team.team_slug, success=True, paths=bundle.paths))
-        except Exception as exc:  # noqa: BLE001
-            outcomes.append(
-                TeamBuildOutcome(
-                    team_slug=team.team_slug,
-                    success=False,
-                    error=f"{type(exc).__name__}: {exc}",
+        except Exception as live_exc:  # noqa: BLE001
+            # PCS now serves a Cloudflare managed challenge to automated
+            # requests. Preserve the last verified season snapshot instead of
+            # turning a source outage into a total pipeline failure.
+            try:
+                bundle = build_bundle_fn(
+                    team,
+                    default_profile_path=default_profile_path,
+                    as_of_date=as_of_date,
+                    refresh_calendar=False,
+                    refresh_actual_points=False,
                 )
+                fallback_used = True
+                warning = f"{type(live_exc).__name__}: {live_exc}"
+            except Exception as fallback_exc:  # noqa: BLE001
+                outcomes.append(
+                    TeamBuildOutcome(
+                        team_slug=team.team_slug,
+                        success=False,
+                        error=(
+                            f"live refresh failed ({type(live_exc).__name__}: {live_exc}); "
+                            f"saved snapshot fallback failed ({type(fallback_exc).__name__}: {fallback_exc})"
+                        ),
+                    )
+                )
+                continue
+
+        bundle_writer(bundle, write_changelog=not fallback_used, write_shared_docs=False)
+        if docs_source_bundle is None:
+            docs_source_bundle = bundle
+        outcomes.append(
+            TeamBuildOutcome(
+                team_slug=team.team_slug,
+                success=True,
+                paths=bundle.paths,
+                fallback_used=fallback_used,
+                warning=warning,
             )
+        )
 
     if docs_source_bundle is not None:
         docs_writer(

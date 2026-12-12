@@ -1,13 +1,25 @@
 from __future__ import annotations
 
+import csv
+import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
 
-import cloudscraper
+import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.procyclingstats.com/"
+UCI_BASE_URL = "https://dataride.uci.ch/iframe/"
+UCI_RANKING_ID = 238
+UCI_DISCIPLINE_ID = 10
+UCI_CATEGORY_ID = 22
+UCI_GROUP_ID = 1
+UCI_RANKING_TYPE_ID = 2
+UCI_RACE_TYPE_ID = 0
+UCI_SEASON_YEAR = 2026
+TRACKED_PROTEAMS_MANIFEST = Path(__file__).resolve().parent.parent / "config" / "tracked_proteams_2026.csv"
 CURRENT_SCOPE = "current"
 CYCLE_SCOPE = "cycle_2026_2028"
 CURRENT_SCOPE_LABEL = "Current season"
@@ -52,37 +64,200 @@ class TeamBreakdown:
 
 
 class ProCyclingStatsClient:
-    """PCS scraper for team rankings and rider contribution breakdowns."""
+    """Official UCI DataRide client for tracked ProTeam rankings.
 
-    def __init__(self, timeout: int = 30) -> None:
+    PCS began serving a Cloudflare managed challenge to every automated request
+    in November 2026. DataRide exposes the same official team ranking and rider
+    contribution data without relying on a browser challenge.
+    """
+
+    def __init__(self, timeout: int = 30, manifest_path: str | Path = TRACKED_PROTEAMS_MANIFEST) -> None:
         self.timeout = timeout
-        self.scraper = cloudscraper.create_scraper(
-            browser={"browser": "chrome", "platform": "darwin", "desktop": True}
+        self.manifest_path = Path(manifest_path)
+        self.session = requests.Session()
+        self.session.headers.update(
+            {
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0 Safari/537.36",
+                "Referer": f"{UCI_BASE_URL}RankingDetails/{UCI_RANKING_ID}",
+            }
         )
+        self._context: dict[str, int] | None = None
 
     def fetch_html(self, path: str) -> str:
+        """Retained for callers that still need an arbitrary HTML document."""
         url = path if path.startswith("http") else urljoin(BASE_URL, path)
-        response = self.scraper.get(url, timeout=self.timeout)
+        response = self.session.get(url, timeout=self.timeout)
         response.raise_for_status()
         return response.text
 
     def get_team_rankings(self, scope: str) -> list[TeamRankingEntry]:
         config = _scope_config(scope)
-        html = self.fetch_html(config["ranking_path"])
-        return _parse_team_rankings(html, scope=scope)
+        context = self._ranking_context()
+        payload = {
+            "rankingId": UCI_RANKING_ID,
+            "disciplineId": UCI_DISCIPLINE_ID,
+            "rankingTypeId": UCI_RANKING_TYPE_ID,
+            "page": 1,
+            "pageSize": 500,
+            "skip": 0,
+            "take": 500,
+            "filter[logic]": "and",
+        }
+        filters = [
+            ("RaceTypeId", UCI_RACE_TYPE_ID),
+            ("CategoryId", UCI_CATEGORY_ID),
+            ("SeasonId", context["season_id"]),
+            ("MomentId", context["moment_id"]),
+            ("CountryId", ""),
+            ("IndividualName", ""),
+            ("TeamName", ""),
+        ]
+        for index, (field, value) in enumerate(filters):
+            payload[f"filter[filters][{index}][field]"] = field
+            payload[f"filter[filters][{index}][value]"] = value
+
+        ranking_rows = self._post_json("ObjectRankings/", payload).get("data", [])
+        ranking_by_name = {
+            _normalize_team_name(str(row.get("TeamName") or "")): row
+            for row in ranking_rows
+            if row.get("TeamName")
+        }
+
+        entries: list[TeamRankingEntry] = []
+        missing: list[str] = []
+        for tracked in self._tracked_proteams():
+            normalized_name = _normalize_team_name(tracked["team_name"])
+            ranking = ranking_by_name.get(normalized_name)
+            if ranking is None:
+                missing.append(tracked["team_name"])
+                continue
+
+            object_id = int(ranking["ObjectId"])
+            team_path = f"uci-team/{object_id}"
+            entries.append(
+                TeamRankingEntry(
+                    team_rank=int(ranking["Rank"]),
+                    team_name=tracked["team_name"],
+                    team_slug=tracked["pcs_team_slug"],
+                    team_class="PRT",
+                    ranking_points=float(ranking.get("Points") or 0.0),
+                    team_path=team_path,
+                    breakdown_path=(
+                        f"{UCI_BASE_URL}TeamRankingDetails/{object_id}"
+                        f"?rankingId={UCI_RANKING_ID}&groupId={UCI_GROUP_ID}"
+                        f"&momentId={context['moment_id']}&rankingTypeId={UCI_RANKING_TYPE_ID}"
+                    ),
+                )
+            )
+
+        if missing:
+            raise RuntimeError(f"UCI ranking did not contain tracked ProTeams: {', '.join(missing)}")
+        return sorted(entries, key=lambda entry: entry.team_rank)
 
     def get_team_breakdown(self, team_path: str, scope: str) -> TeamBreakdown:
-        config = _scope_config(scope)
-        normalized_team_path = team_path.strip("/")
-        breakdown_path = f"{normalized_team_path}/{config['breakdown_suffix']}"
-        html = self.fetch_html(breakdown_path)
-        breakdown = (
-            _parse_current_breakdown(html, source_url=urljoin(BASE_URL, breakdown_path))
-            if scope == CURRENT_SCOPE
-            else _parse_cycle_breakdown(html, source_url=urljoin(BASE_URL, breakdown_path))
-        )
-        return breakdown
+        _scope_config(scope)
+        context = self._ranking_context()
+        try:
+            object_id = int(team_path.rstrip("/").rsplit("/", 1)[-1])
+        except ValueError as exc:
+            raise ValueError(f"Unsupported UCI team path: {team_path}") from exc
 
+        payload = {
+            "objectId": object_id,
+            "groupId": UCI_GROUP_ID,
+            "momentId": context["moment_id"],
+            "rankingTypeId": UCI_RANKING_TYPE_ID,
+            "rankingId": UCI_RANKING_ID,
+            "disciplineSeasonId": context["season_id"],
+            "disciplineId": UCI_DISCIPLINE_ID,
+            "categoryId": UCI_CATEGORY_ID,
+            "raceTypeId": UCI_RACE_TYPE_ID,
+            "page": 1,
+            "pageSize": 200,
+            "skip": 0,
+            "take": 200,
+        }
+        rider_rows = self._post_json("RidersResults/", payload).get("data", [])
+        rows: list[dict[str, Any]] = []
+        for rank, rider in enumerate(rider_rows, start=1):
+            rider_name = str(rider.get("IndividualFullName") or rider.get("DisplayName") or "").strip()
+            if not rider_name:
+                continue
+            rows.append(
+                {
+                    "season_year": UCI_SEASON_YEAR,
+                    "rider_name": rider_name,
+                    "rider_slug": _slugify(rider_name),
+                    "team_rank_within_counted_list": rank,
+                    "points_counted": float(rider.get("Points") or 0.0),
+                    "points_not_counted": 0.0,
+                    "sanction_points": float(rider.get("SanctionPoints") or 0.0),
+                }
+            )
+
+        source_url = (
+            f"{UCI_BASE_URL}TeamRankingDetails/{object_id}"
+            f"?rankingId={UCI_RANKING_ID}&groupId={UCI_GROUP_ID}"
+            f"&momentId={context['moment_id']}&rankingTypeId={UCI_RANKING_TYPE_ID}"
+        )
+        return TeamBreakdown(
+            rows=rows,
+            total_counted_points=sum(row["points_counted"] for row in rows),
+            sanction_points_total=sum(row["sanction_points"] for row in rows),
+            source_url=source_url,
+        )
+
+    def _ranking_context(self) -> dict[str, int]:
+        if self._context is not None:
+            return self._context
+
+        seasons = self._get_json("GetDisciplineSeasons/", {"disciplineId": UCI_DISCIPLINE_ID})
+        season = next((row for row in seasons if int(row.get("Year") or 0) == UCI_SEASON_YEAR), None)
+        if season is None:
+            raise RuntimeError(f"UCI DataRide has no road season for {UCI_SEASON_YEAR}.")
+        season_id = int(season["Id"])
+
+        moments = self._get_json(
+            "GetRankingMoments/",
+            {
+                "disciplineId": UCI_DISCIPLINE_ID,
+                "disciplineSeasonId": season_id,
+                "rankingId": UCI_RANKING_ID,
+            },
+        )
+        moment = next((row for row in moments if int(row.get("Id") or 0) > 0), None)
+        if moment is None:
+            raise RuntimeError(f"UCI DataRide has no published team ranking for {UCI_SEASON_YEAR}.")
+
+        self._context = {"season_id": season_id, "moment_id": int(moment["Id"])}
+        return self._context
+
+    def _tracked_proteams(self) -> list[dict[str, str]]:
+        with self.manifest_path.open(newline="", encoding="utf-8") as handle:
+            return [
+                row
+                for row in csv.DictReader(handle)
+                if str(row.get("enabled") or "true").strip().lower() not in {"0", "false", "no", "n", "off"}
+            ]
+
+    def _get_json(self, path: str, params: dict[str, Any]) -> Any:
+        response = self.session.get(urljoin(UCI_BASE_URL, path), params=params, timeout=self.timeout)
+        response.raise_for_status()
+        return response.json()
+
+    def _post_json(self, path: str, data: dict[str, Any]) -> dict[str, Any]:
+        response = self.session.post(urljoin(UCI_BASE_URL, path), data=data, timeout=self.timeout)
+        response.raise_for_status()
+        return response.json()
+
+
+def _normalize_team_name(value: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", value.casefold()).replace("team", "")
+
+
+def _slugify(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-")
 
 def _scope_config(scope: str) -> dict[str, str]:
     if scope not in SCOPE_CONFIG:
