@@ -58,6 +58,7 @@ jobs:
           fi
           git add data/team_calendars data/team_results data/team_ev
           git commit -m "Refresh tracked team calendar outputs"
+          git pull --rebase origin main
           git push
 
       - name: Open or update refresh failure alert
