@@ -1,0 +1,27 @@
+name: Audit Negative UCI Points
+on:
+  push:
+    branches: [codex/audit-negative-points]
+    paths: [scripts/audit_negative_points.py, .github/workflows/audit_negative_points.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: uci-data-refresh
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: [self-hosted, macOS, ARM64, uci-refresh]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify negative points against fresh Firecrawl HTML
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: /Users/jnk/actions-runners/uci-points-optimization-model/python-3.13/bin/python scripts/audit_negative_points.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: negative-points-source-audit
+          path: ${{ runner.tool_cache }}/uci-checkpoints/negative-audit-v1/
+          retention-days: 30
