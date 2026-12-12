@@ -1,0 +1,101 @@
+name: Enrich Race Parcours And Weather
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Smoke test or enrich all completed race editions"
+        required: true
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - full
+      years:
+        description: "Optional space-separated years for full mode"
+        required: false
+        default: "2021 2022 2023 2024 2025 2026"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uci-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  enrich-race-environment:
+    runs-on: [self-hosted, macOS, ARM64, uci-refresh]
+    timeout-minutes: 360
+
+    env:
+      PYTHON_BIN: /Users/jnk/actions-runners/uci-points-optimization-model/python-3.13/bin/python
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify configuration
+        run: |
+          "$PYTHON_BIN" --version
+          test -n "$FIRECRAWL_API_KEY" || {
+            echo "FIRECRAWL_API_KEY repository secret is required."
+            exit 1
+          }
+
+      - name: Install dependencies
+        run: |
+          "$PYTHON_BIN" -m pip install --upgrade pip
+          "$PYTHON_BIN" -m pip install -r requirements.txt pytest
+
+      - name: Run environment tests
+        run: PYTHONPATH=. "$PYTHON_BIN" -m pytest tests/test_race_environment.py -q
+
+      - name: Smoke-test extraction
+        if: ${{ inputs.mode == 'smoke' }}
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/build_race_environment_snapshot.py \
+            --years 2026 \
+            --max-races 3 \
+            --max-stages-per-race 1 \
+            --stage-out /tmp/race_stage_environment_smoke.csv \
+            --race-out /tmp/race_environment_smoke.csv \
+            --report-out /tmp/race_environment_smoke_validation.json
+          "$PYTHON_BIN" - <<'PY'
+          import json
+          from pathlib import Path
+          import pandas as pd
+
+          stage = pd.read_csv("/tmp/race_stage_environment_smoke.csv")
+          race = pd.read_csv("/tmp/race_environment_smoke.csv")
+          report = json.loads(Path("/tmp/race_environment_smoke_validation.json").read_text())
+          assert len(stage) >= 1
+          assert len(race) >= 1
+          assert report["valid"]
+          print(stage[["race_name", "stage_id", "distance_km", "parcours_class", "parcours_confidence", "weather_confidence"]].to_string(index=False))
+          PY
+
+      - name: Build full environment snapshots
+        if: ${{ inputs.mode == 'full' }}
+        run: |
+          PYTHONPATH=. "$PYTHON_BIN" scripts/build_race_environment_snapshot.py \
+            --years ${{ inputs.years }} \
+            --resume
+
+      - name: Commit validated environment snapshots
+        if: ${{ inputs.mode == 'full' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            data/race_stage_environment_snapshot.csv \
+            data/race_environment_snapshot.csv \
+            data/race_environment_validation.json
+          if git diff --cached --quiet; then
+            echo "No environment changes to commit."
+            exit 0
+          fi
+          git commit -m "Enrich completed races with parcours and weather"
+          git pull --rebase origin main
+          git push
