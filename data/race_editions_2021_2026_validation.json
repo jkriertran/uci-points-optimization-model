@@ -1,20 +1,20 @@
 {
-  "generated_at_utc": "2026-12-12T02:13:49.985766+00:00",
+  "generated_at_utc": "2026-12-12T02:55:40.781640+00:00",
   "candidate_path": "/tmp/race_editions_2021_2026_candidate.csv",
-  "row_count": 789,
-  "training_row_count": 640,
+  "row_count": 837,
+  "training_row_count": 688,
   "holdout_row_count": 149,
   "year_counts": {
-    "2021": 111,
-    "2022": 124,
-    "2023": 137,
-    "2024": 133,
-    "2025": 135,
+    "2021": 120,
+    "2022": 137,
+    "2023": 147,
+    "2024": 139,
+    "2025": 145,
     "2026": 149
   },
   "duplicate_key_rows": 0,
-  "missing_stage_pages": 11,
-  "total_stage_pages": 1374,
-  "missing_stage_page_rate": 0.008005822416302766,
+  "missing_stage_pages": 12,
+  "total_stage_pages": 1508,
+  "missing_stage_page_rate": 0.007957559681697613,
   "core_null_counts": {}
 }

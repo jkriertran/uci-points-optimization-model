@@ -1,0 +1,417 @@
+{
+  "generated_at_utc": "2026-12-12T02:55:40.502175+00:00",
+  "snapshot_path": "data/race_editions_snapshot.csv",
+  "candidate_path": "/tmp/race_editions_2021_2026_candidate.csv",
+  "rows_before": 789,
+  "rows_after": 837,
+  "discovered_race_editions": 839,
+  "missing_race_editions": 50,
+  "recovered_race_editions": 48,
+  "failed_race_editions": 2,
+  "recovered": [
+    {
+      "race_id": 4396,
+      "race_name": "Tour de La Provence",
+      "category": "2.Pro",
+      "date_label": "11.02-14.02",
+      "month": 2,
+      "year": 2021
+    },
+    {
+      "race_id": 152,
+      "race_name": "Tour of T\u00fcrkiye",
+      "category": "2.Pro",
+      "date_label": "11.04-18.04",
+      "month": 4,
+      "year": 2021
+    },
+    {
+      "race_id": 765,
+      "race_name": "Tour de Hongrie",
+      "category": "2.1",
+      "date_label": "12.05-16.05",
+      "month": 5,
+      "year": 2021
+    },
+    {
+      "race_id": 107,
+      "race_name": "Volta ao Algarve",
+      "category": "2.Pro",
+      "date_label": "05.05-09.05",
+      "month": 5,
+      "year": 2021
+    },
+    {
+      "race_id": 212,
+      "race_name": "Route d'Occitanie",
+      "category": "2.1",
+      "date_label": "10.06-13.06",
+      "month": 6,
+      "year": 2021
+    },
+    {
+      "race_id": 63,
+      "race_name": "Tour de l'Ain",
+      "category": "2.1",
+      "date_label": "29.07-31.07",
+      "month": 7,
+      "year": 2021
+    },
+    {
+      "race_id": 85,
+      "race_name": "Vuelta a Castilla y Le\u00f3n",
+      "category": "1.1",
+      "date_label": "29.07",
+      "month": 7,
+      "year": 2021
+    },
+    {
+      "race_id": 187,
+      "race_name": "TPC en Nouvelle-Aquitaine",
+      "category": "2.1",
+      "date_label": "24.08-27.08",
+      "month": 8,
+      "year": 2021
+    },
+    {
+      "race_id": 162,
+      "race_name": "Tour du Doubs",
+      "category": "1.1",
+      "date_label": "05.09",
+      "month": 9,
+      "year": 2021
+    },
+    {
+      "race_id": 868,
+      "race_name": "AlUla Tour",
+      "category": "2.1",
+      "date_label": "01.02-05.02",
+      "month": 2,
+      "year": 2022
+    },
+    {
+      "race_id": 106,
+      "race_name": "\u00c9toile de Bess\u00e8ges",
+      "category": "2.1",
+      "date_label": "02.02-06.02",
+      "month": 2,
+      "year": 2022
+    },
+    {
+      "race_id": 145,
+      "race_name": "Paris - Camembert",
+      "category": "1.1",
+      "date_label": "12.04",
+      "month": 4,
+      "year": 2022
+    },
+    {
+      "race_id": 152,
+      "race_name": "Tour of T\u00fcrkiye",
+      "category": "2.Pro",
+      "date_label": "10.04-17.04",
+      "month": 4,
+      "year": 2022
+    },
+    {
+      "race_id": 175,
+      "race_name": "4 Jours de Dunkerque",
+      "category": "2.Pro",
+      "date_label": "03.05-08.05",
+      "month": 5,
+      "year": 2022
+    },
+    {
+      "race_id": 513,
+      "race_name": "Tour of Hellas",
+      "category": "2.1",
+      "date_label": "27.04-01.05",
+      "month": 5,
+      "year": 2022
+    },
+    {
+      "race_id": 60,
+      "race_name": "Baloise Belgium Tour",
+      "category": "2.Pro",
+      "date_label": "15.06-19.06",
+      "month": 6,
+      "year": 2022
+    },
+    {
+      "race_id": 193,
+      "race_name": "Tour de Wallonie",
+      "category": "2.Pro",
+      "date_label": "23.07-27.07",
+      "month": 7,
+      "year": 2022
+    },
+    {
+      "race_id": 186,
+      "race_name": "Druivenkoers Overijse",
+      "category": "1.1",
+      "date_label": "24.08",
+      "month": 8,
+      "year": 2022
+    },
+    {
+      "race_id": 13191,
+      "race_name": "Maryland Cycling Classic",
+      "category": "1.Pro",
+      "date_label": "04.09",
+      "month": 9,
+      "year": 2022
+    },
+    {
+      "race_id": 380,
+      "race_name": "Okolo Slovenska",
+      "category": "2.1",
+      "date_label": "13.09-17.09",
+      "month": 9,
+      "year": 2022
+    },
+    {
+      "race_id": 45,
+      "race_name": "Tour of Britain",
+      "category": "2.Pro",
+      "date_label": "04.09-11.09",
+      "month": 9,
+      "year": 2022
+    },
+    {
+      "race_id": 15208,
+      "race_name": "Veneto Classic",
+      "category": "1.1",
+      "date_label": "16.10",
+      "month": 10,
+      "year": 2022
+    },
+    {
+      "race_id": 18947,
+      "race_name": "Figueira Champions Classic",
+      "category": "1.1",
+      "date_label": "12.02",
+      "month": 2,
+      "year": 2023
+    },
+    {
+      "race_id": 18946,
+      "race_name": "Muscat Classic",
+      "category": "1.1",
+      "date_label": "10.02",
+      "month": 2,
+      "year": 2023
+    },
+    {
+      "race_id": 77,
+      "race_name": "Brabantse Pijl",
+      "category": "1.Pro",
+      "date_label": "12.04",
+      "month": 4,
+      "year": 2023
+    },
+    {
+      "race_id": 217,
+      "race_name": "R\u00e9gion Pays de la Loire Tour",
+      "category": "2.1",
+      "date_label": "04.04-07.04",
+      "month": 4,
+      "year": 2023
+    },
+    {
+      "race_id": 175,
+      "race_name": "4 Jours de Dunkerque",
+      "category": "2.Pro",
+      "date_label": "16.05-21.05",
+      "month": 5,
+      "year": 2023
+    },
+    {
+      "race_id": 15209,
+      "race_name": "Czech Tour",
+      "category": "2.1",
+      "date_label": "27.07-30.07",
+      "month": 7,
+      "year": 2023
+    },
+    {
+      "race_id": 85,
+      "race_name": "Vuelta a Castilla y Le\u00f3n",
+      "category": "2.1",
+      "date_label": "26.07-27.07",
+      "month": 7,
+      "year": 2023
+    },
+    {
+      "race_id": 380,
+      "race_name": "Okolo Slovenska",
+      "category": "2.1",
+      "date_label": "13.09-17.09",
+      "month": 9,
+      "year": 2023
+    },
+    {
+      "race_id": 159,
+      "race_name": "Binche-Chimay-Binche",
+      "category": "1.1",
+      "date_label": "03.10",
+      "month": 10,
+      "year": 2023
+    },
+    {
+      "race_id": 18945,
+      "race_name": "Tour de Kyushu",
+      "category": "2.1",
+      "date_label": "07.10-09.10",
+      "month": 10,
+      "year": 2023
+    },
+    {
+      "race_id": 274,
+      "race_name": "Trofeo Andratx - Pollen\u00e7a",
+      "category": "1.1",
+      "date_label": "27.01",
+      "month": 1,
+      "year": 2024
+    },
+    {
+      "race_id": 102,
+      "race_name": "Trofeo Ses Salines",
+      "category": "1.1",
+      "date_label": "25.01",
+      "month": 1,
+      "year": 2024
+    },
+    {
+      "race_id": 152,
+      "race_name": "Tour of T\u00fcrkiye",
+      "category": "2.Pro",
+      "date_label": "21.04-28.04",
+      "month": 4,
+      "year": 2024
+    },
+    {
+      "race_id": 63,
+      "race_name": "Tour de l'Ain",
+      "category": "2.1",
+      "date_label": "13.07-15.07",
+      "month": 7,
+      "year": 2024
+    },
+    {
+      "race_id": 186,
+      "race_name": "Druivenkoers Overijse",
+      "category": "1.1",
+      "date_label": "23.08",
+      "month": 8,
+      "year": 2024
+    },
+    {
+      "race_id": 161,
+      "race_name": "Tour of Leuven",
+      "category": "1.1",
+      "date_label": "15.08",
+      "month": 8,
+      "year": 2024
+    },
+    {
+      "race_id": 100,
+      "race_name": "Trofeo Serra Tramuntana",
+      "category": "1.1",
+      "date_label": "31.01",
+      "month": 1,
+      "year": 2025
+    },
+    {
+      "race_id": 83,
+      "race_name": "Trofeo Palma",
+      "category": "1.1",
+      "date_label": "02.02",
+      "month": 2,
+      "year": 2025
+    },
+    {
+      "race_id": 126,
+      "race_name": "NXT Classic",
+      "category": "1.1",
+      "date_label": "05.04",
+      "month": 4,
+      "year": 2025
+    },
+    {
+      "race_id": 145,
+      "race_name": "Paris - Camembert",
+      "category": "1.1",
+      "date_label": "02.04",
+      "month": 4,
+      "year": 2025
+    },
+    {
+      "race_id": 147,
+      "race_name": "Tour du Finist\u00e8re",
+      "category": "1.1",
+      "date_label": "09.05",
+      "month": 5,
+      "year": 2025
+    },
+    {
+      "race_id": 10204,
+      "race_name": "Antwerp Port Epic",
+      "category": "1.1",
+      "date_label": "09.06",
+      "month": 6,
+      "year": 2025
+    },
+    {
+      "race_id": 60,
+      "race_name": "Baloise Belgium Tour",
+      "category": "2.Pro",
+      "date_label": "18.06-22.06",
+      "month": 6,
+      "year": 2025
+    },
+    {
+      "race_id": 207,
+      "race_name": "Villafranca de Ordizia",
+      "category": "1.1",
+      "date_label": "25.07",
+      "month": 7,
+      "year": 2025
+    },
+    {
+      "race_id": 28,
+      "race_name": "Paris - Tours",
+      "category": "1.Pro",
+      "date_label": "12.10",
+      "month": 10,
+      "year": 2025
+    },
+    {
+      "race_id": 128,
+      "race_name": "Tour de Langkawi",
+      "category": "2.Pro",
+      "date_label": "28.09-05.10",
+      "month": 10,
+      "year": 2025
+    }
+  ],
+  "failures": [
+    {
+      "race_id": 110,
+      "race_name": "Vuelta a Andaluc\u00eda",
+      "category": "2.Pro",
+      "date_label": "14.02-18.02",
+      "month": 2,
+      "year": 2024,
+      "error": "Could not find a results table for race 110 (2024)."
+    },
+    {
+      "race_id": 27987,
+      "race_name": "Trofeo Ses Salines TTT",
+      "category": "1.1",
+      "date_label": "29.01",
+      "month": 1,
+      "year": 2026,
+      "error": "Could not find a results table for race 27987 (2026)."
+    }
+  ]
+}
