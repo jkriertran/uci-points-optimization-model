@@ -1,6 +1,39 @@
 from uci_points_model.fc_client import FirstCyclingClient, RaceCalendarEntry
 
 
+def test_calendar_parser_accepts_absolute_links_and_current_column_order(monkeypatch) -> None:
+    html = """
+    <table>
+      <tr><th>Date</th><th>Race</th><th>Winner</th><th>CAT</th><th>SLQ</th></tr>
+      <tr>
+        <td>23.01</td>
+        <td><a href="https://firstcycling.com/race.php?r=24922&y=2026">Classica Camp de Morvedre</a></td>
+        <td><a href="https://firstcycling.com/rider.php?r=38202">Scaroni Christian</a></td>
+        <td>1.1</td>
+        <td>C</td>
+      </tr>
+    </table>
+    """
+    client = FirstCyclingClient()
+    monkeypatch.setattr(client, "fetch_html", lambda *args, **kwargs: html)
+
+    entries = client.get_calendar_entries(
+        year=2026,
+        categories=("1.1",),
+        months=(1,),
+    )
+
+    assert len(entries) == 1
+    assert entries[0] == RaceCalendarEntry(
+        race_id=24922,
+        race_name="Classica Camp de Morvedre",
+        category="1.1",
+        date_label="23.01",
+        month=1,
+        year=2026,
+    )
+
+
 def test_build_race_edition_record_rolls_stage_points_into_stage_races(monkeypatch) -> None:
     entry = RaceCalendarEntry(
         race_id=42,
