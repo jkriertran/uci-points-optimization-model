@@ -52,6 +52,25 @@ jobs:
       - name: Smoke-test Firecrawl fallback
         if: ${{ inputs.mode == 'smoke' }}
         run: |
+          PYTHONPATH=. "$PYTHON_BIN" - <<'PY'
+          from bs4 import BeautifulSoup
+          from uci_points_model.fc_client import FirstCyclingClient
+
+          html = FirstCyclingClient().fetch_html(
+              "race.php", params={"t": 2, "y": 2026, "m": "01"}
+          )
+          soup = BeautifulSoup(html, "html.parser")
+          text = soup.get_text(" ", strip=True)
+          print({
+              "html_length": len(html),
+              "title": soup.title.get_text(" ", strip=True) if soup.title else "",
+              "tables": len(soup.find_all("table")),
+              "rows": len(soup.find_all("tr")),
+              "contains_calendar": "Calendar" in text,
+              "contains_challenge": "Just a moment" in text or "cf-chl" in html,
+              "text_preview": text[:300],
+          })
+          PY
           PYTHONPATH=. "$PYTHON_BIN" scripts/build_snapshot.py \
             --years 2026 \
             --max-races 3 \
