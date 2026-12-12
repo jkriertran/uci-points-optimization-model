@@ -1,0 +1,30 @@
+[
+  {
+    "race_id": 74,
+    "year": 2026,
+    "stage_id": "gc",
+    "reason": "No final GC points after only one stage completed",
+    "evidence_url": "https://cyclingpro.net/spaziociclismo/continental/vuelta-a-murcia-2026-nessun-punto-uci-per-la-classifica-generale-dopo-lannullamento-della-seconda-e-ultima-tappa/"
+  },
+  {
+    "race_id": 74,
+    "year": 2026,
+    "stage_id": "2",
+    "reason": "Stage cancelled due to wind",
+    "evidence_url": "https://www.cyclingnews.com/pro-cycling/races/race-neutralised-second-and-final-stage-of-vuelta-a-murcia-cancelled-due-to-gale-force-head-winds/"
+  },
+  {
+    "race_id": 127,
+    "year": 2026,
+    "stage_id": "6",
+    "reason": "Stage cancelled due to dangerous weather",
+    "evidence_url": "https://tsgcycling.com/v1/tsg-opens-with-podium-before-enduring-toughest-test-at-tour-of-magnificent-qinghai/"
+  },
+  {
+    "race_id": 197,
+    "year": 2026,
+    "stage_id": "8",
+    "reason": "Stage neutralised; no stage result",
+    "evidence_url": "https://www.cyclingnews.com/pro-cycling/racing/volta-a-portugal-neutralised-stage-8-concludes-in-mourning-following-tragic-death-of-finlay-tarling/"
+  }
+]

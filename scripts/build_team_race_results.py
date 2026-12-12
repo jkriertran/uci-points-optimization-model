@@ -83,6 +83,7 @@ def main() -> None:
         for row in statuses.itertuples(index=False)
         if str(row.collection_status) == "complete"
     }
+    exceptions = json.loads((ROOT / "config/non_scoring_result_pages.json").read_text())
     team_aliases = load_professional_team_aliases(args.team_manifest)
     client = FirstCyclingClient(
         force_firecrawl=True,
@@ -113,6 +114,8 @@ def main() -> None:
         extracted_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         parsed_frames: list[pd.DataFrame] = []
         errors: list[str] = []
+        excluded = {str(row["stage_id"]): row for row in exceptions if row["race_id"] == race_id and row["year"] == year}
+        excluded_used = []
         stage_ids: list[str] = []
         base_url = build_firstcycling_url(race_id, year)
         try:
@@ -131,10 +134,14 @@ def main() -> None:
                 )
             )
         except Exception as exc:  # noqa: BLE001
-            errors.append(f"base: {exc}")
+            if "gc" in excluded and str(race.get("race_type")) == "Stage race":
+                excluded_used.append("gc")
+            else:
+                errors.append(f"base: {exc}")
 
         for stage_id in stage_ids:
             stage_url = build_firstcycling_url(race_id, year, stage_id)
+            stage_html = None
             try:
                 stage_html = client.fetch_html(
                     "race.php", params={"r": race_id, "y": year, "e": stage_id}
@@ -151,11 +158,18 @@ def main() -> None:
                     )
                 )
             except Exception as exc:  # noqa: BLE001
-                errors.append(f"stage {stage_id}: {exc}")
+                if str(stage_id) in excluded:
+                    excluded_used.append(str(stage_id))
+                else:
+                    errors.append(f"stage {stage_id}: {exc}")
+                    if stage_html:
+                        diagnostic = Path(__import__("os").environ.get("RUNNER_TOOL_CACHE", "/tmp")) / "uci-checkpoints/page-diagnostics"
+                        diagnostic.mkdir(parents=True, exist_ok=True)
+                        (diagnostic / f"{race_id}_{year}_{stage_id}.html").write_text(stage_html)
 
         parsed_stage_count = pd.to_numeric(race.get("stage_count"), errors="coerce")
         expected_from_snapshot = int(parsed_stage_count) if pd.notna(parsed_stage_count) else 0
-        expected_pages = 1 + max(expected_from_snapshot, len(stage_ids))
+        expected_pages = 1 + max(expected_from_snapshot, len(stage_ids)) - len(excluded_used)
         parsed_pages = len(parsed_frames)
         status = "complete" if parsed_pages == expected_pages and not errors else "partial"
         if parsed_frames:
@@ -171,6 +185,8 @@ def main() -> None:
                     "expected_result_pages": expected_pages,
                     "parsed_result_pages": parsed_pages,
                     "missing_result_pages": max(0, expected_pages - parsed_pages),
+                    "non_scoring_result_pages": len(excluded_used),
+                    "non_scoring_notes": " | ".join(f"{key}: {excluded[key]['reason']} ({excluded[key]['evidence_url']})" for key in excluded_used),
                     "collection_status": status,
                     "error": " | ".join(errors),
                     "checked_at_utc": extracted_at,
