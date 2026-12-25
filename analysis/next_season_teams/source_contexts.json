@@ -1,0 +1,50 @@
+[
+  {
+    "year": 2019,
+    "season_id": 132,
+    "moment_id": 46664,
+    "ranking_date": "2019-10-22"
+  },
+  {
+    "year": 2020,
+    "season_id": 145,
+    "moment_id": 52756,
+    "ranking_date": "2020-11-10"
+  },
+  {
+    "year": 2021,
+    "season_id": 150,
+    "moment_id": 140531,
+    "ranking_date": "2021-10-31"
+  },
+  {
+    "year": 2022,
+    "season_id": 159,
+    "moment_id": 153457,
+    "ranking_date": "2022-10-18"
+  },
+  {
+    "year": 2023,
+    "season_id": 414,
+    "moment_id": 171431,
+    "ranking_date": "2023-10-17"
+  },
+  {
+    "year": 2024,
+    "season_id": 432,
+    "moment_id": 185139,
+    "ranking_date": "2024-10-20"
+  },
+  {
+    "year": 2025,
+    "season_id": 444,
+    "moment_id": 195025,
+    "ranking_date": "2025-10-19"
+  },
+  {
+    "year": 2026,
+    "season_id": 464,
+    "moment_id": 206314,
+    "ranking_date": "2026-10-18"
+  }
+]
