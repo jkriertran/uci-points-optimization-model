@@ -2795,6 +2795,12 @@ def main() -> None:
     st.caption(
         "An explainable race-opportunity and ProTeam-risk app for `.1` and `.Pro` road racing."
     )
+    if st.sidebar.checkbox("Open recruitment optimizer", key="recruitment_mode"):
+        from uci_points_model.recruitment_ui import render_recruitment
+
+        render_recruitment()
+        return
+
     render_start_here()
     initialize_weight_state()
     apply_pending_weight_state()
