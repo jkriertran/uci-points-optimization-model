@@ -38,7 +38,7 @@ Team totals use observed roster scores in the common races. Removing one rider c
 
 ## Running the model
 
-Select **Open recruitment optimizer** in the Streamlit sidebar. Choose a retained roster, remove departing riders, enter estimated annual costs and previous reconstructed scores, then select the budget and up to three slots. The examples are hypothetical. The app compares every feasible subset of up to 15 candidates using independent empirical gross point distributions and exact top-20 expectations. It leaves existing race scores unchanged. Recheck with the strongest observation removed, especially for the highest band.
+Select **Open recruitment optimizer** in the Streamlit sidebar. Choose a retained roster, remove departing riders, enter estimated annual costs and previous reconstructed scores, then select the budget and up to three slots. The examples are hypothetical. The default mode compares every feasible subset of up to 75 candidates using independent empirical gross point distributions and exact top-20 expectations. It leaves existing race scores unchanged. Recheck with the strongest observation removed, especially for the highest band.
 
 The private reproduction bundle includes frozen inputs. From its root or a project checkout with those inputs run the following commands.
 
@@ -56,3 +56,32 @@ Use years.csv, bands.csv, selection.csv, profile_validation.csv and sensitivity.
 - Project commit 57ea7ea7e2bd6a3d4793f6792e4c224367baff95, data/imported/procycling_clean_scraped_data, supplies race_page_rider_results.csv.gz, rider_transfer_context_enriched.csv, historical_proteam_rider_panel.csv and transition_continuity_links.csv.
 - jkriertran/procycling-clean-scraped-data at a68d53bef33a60360d98d5f1db493eb9a0ddd155 supplies the extracted ProCyclingStats team histories in profiles.json and result table lines in res.json keyed by rider and season. The stored race URL prefix is shortened to @.
 - Project main at 1cfc7a75ba62522026649446796895cd281bf9c1 supplies the FirstCycling 2026 results and UCI team ranking extracts under data. Review source URLs in those CSVs for individual records.
+
+## Where the rider scored
+
+Use total prior road points as the primary scouting signal. Race class added little in the recent sample and does not justify a fixed premium or discount. We evaluated 159 screened first-time ProTeam entrants with team histories, training first on 2021 and predicting 141 entrants in 2022–26. Each year used only earlier cohorts. Lower mean absolute error is better.
+
+| Prior information | Season-long team points | .1 and .Pro points, recent | .1 and .Pro points, extended |
+|---|---:|---:|---:|
+| Test riders | 141 | 139 | 273 |
+| Total | 70.65 | 59.91 | 63.80 |
+| Class shares only | 80.01 | 64.42 | 64.94 |
+| Total + class | 71.79 | 59.35 | 60.64 |
+| Total + result type | 71.33 | 60.08 | 65.30 |
+| Total + both | 72.47 | 59.80 | 61.98 |
+
+Inputs here sum positive published awards in the available prior result rows. Signed deductions are separate. Missing races, calendar boundaries and unrecognized classifications can make these sums differ from ranking totals. For season-long outcomes we use the UCI column on PCS team points-per-rider pages, including zeros. The project team panel supplies 2021–25 and the December 28, 2026 refresh supplies all 25 new entrants for 2026. These team-attributed numbers can exclude representative-team results. They differ from both the official counted list and the narrower road basket. The extended comparison uses inferred promotions and the common race outcome described above. It seeds in 2017. The two missing covered-race outcomes stay missing.
+
+The total model beat total plus class in five of five season-long tests. Mean within-year Spearman rank correlation was 0.562 versus 0.557. The advantage in absolute error was 1.14 points, with a descriptive 95% interval of 0.43 to 1.71 from 20,000 paired resamples of intake years with forecasts held fixed. With just five years and overlapping training samples, this understates some uncertainty. Increasing shrinkage tenfold reduced the gap to 0.06. In the extended race basket adding class saved 3.16 points on average, with an interval from −2.37 to 7.27 and improvements in five of nine years. These tests are exploratory.
+
+The model uses a ridge regression with an unpenalized intercept, penalty 10 and nonnegative predictions. One input unit represents 100 points. Class deviations subtract a fifth of total points from each class. The five classes are .1, .Pro or historical HC, .2 including U23, championships including Olympics, and remaining awards. Result types are one-day, GC, stage and remaining classifications. Each type subtracts a quarter of the total. Shares use fractions, with zero for unscored riders. The study also tries penalties 1 and 100. Race geography, field strength and opportunity are outside this test.
+
+The standalone season calculator uses published inputs. The roster optimizer continues to use 2026-scale inputs and .1 and .Pro outcomes. Its default empirical bands are unchanged. For continuous total or class forecasts it scales historical outcomes in the corresponding band by the ratio of predicted to historical mean. This preserves empirical zeros for positive forecasts. Joint gains and probabilities assume independent riders. Only mean prediction was validated. Avoid interpreting projections outside the historical range as precise.
+
+After rebuilding the original ledgers, run the following from the private bundle. The team file has rider_id, team_points, team_pos, team_reserve and team_url. Omit the option for covered races alone. The public planner uses only the derived history tables without names.
+
+```sh
+python -m scripts.rebuild_point_sources --team-file inputs/points_per_rider_2026.csv
+cp analysis/recruitment/{source_history,season_history}.csv data/recruitment/
+python -m pytest tests/test_recruitment.py tests/test_point_sources.py -q
+```

@@ -10,6 +10,8 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 
+from .point_sources import forecast
+
 SCALE = json.loads(Path(__file__).with_name("road_scale_2026.json").read_text())
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "recruitment"
@@ -103,20 +105,24 @@ def expected_gain(base, pools):
     ), float(zero)
 
 
-def plan(history, candidates, roster, budget, slots):
+def plan(history, candidates, roster, budget, slots, *, model="bands"):
     """Maximize expected first-year incremental points. Ties favor lower cost, then higher prior points."""
     if (
-        len(candidates) > 15
+        len(candidates) > 75
         or slots not in (1, 2, 3)
         or candidates.rider.duplicated().any()
     ):
-        raise ValueError("Use up to 15 distinct riders and 1–3 open places")
+        raise ValueError("Use up to 75 distinct riders and 1–3 open places")
     if not np.isfinite(roster).all() or not np.isfinite(budget) or budget < 0:
         raise ValueError("Invalid roster or budget")
     base = np.sort(np.r_[np.maximum(roster, 0), np.zeros(20)])[-20:]
+    if model not in ("bands", "total", "class_mix"):
+        raise ValueError("Unknown recruitment model")
+    means = None if model == "bands" else forecast(history, candidates, model)
     pools = {}
+    bands = {}
     labels = []
-    for r in candidates.itertuples():
+    for i, r in enumerate(candidates.itertuples()):
         if (
             not str(r.rider).strip()
             or pd.isna(r.rider)
@@ -126,28 +132,43 @@ def plan(history, candidates, roster, budget, slots):
         ):
             raise ValueError("Check rider names, points and cost")
         label = band(r.prior)
-        if label not in pools:
+        if label not in bands:
             pool = history.loc[
                 history.prior.dropna().map(band).reindex(history.index).eq(label),
                 "common",
             ].dropna()
             if pool.empty or not np.isfinite(pool).all() or pool.min() < 0:
                 raise ValueError("No valid observations for this points band")
-            pools[label] = np.sort(pool.to_numpy())
-        labels.append(label)
+            bands[label] = np.sort(pool.to_numpy())
+        pool = bands[label]
+        if means is None:
+            name = label
+            pools[name] = pool
+        else:
+            # Preserve the empirical zero mass and relative spread when scaling.
+            # Never invent point support in an all-zero historical band.
+            if pool.mean() == 0 and means[i] > 0:
+                raise ValueError(
+                    "No positive outcomes in this band to scale. Use bands or expand the sample."
+                )
+            name = (label, float(means[i]))
+            pools[name] = pool * (means[i] / pool.mean()) if pool.mean() > 0 else pool
+        labels.append(name)
     best = {"riders": [], "cost": 0, "expected_added": 0.0, "zero_probability": 1.0}
     estimates = {}
     best_prior = 0.0
+    costs = candidates.cost.to_numpy(float)
+    priors = candidates.prior.to_numpy(float)
     for n in range(1, min(len(labels), slots) + 1):
         for ids in combinations(range(len(labels)), n):
-            cost = sum(float(candidates.cost.iloc[i]) for i in ids)
+            cost = sum(float(costs[i]) for i in ids)
             if cost > budget:
                 continue
             selected = tuple(sorted(labels[i] for i in ids))
             if selected not in estimates:
                 estimates[selected] = expected_gain(base, [pools[k] for k in selected])
             mean, zero = estimates[selected]
-            prior_total = sum(float(candidates.prior.iloc[i]) for i in ids)
+            prior_total = sum(float(priors[i]) for i in ids)
             if (round(mean, 9), -cost, prior_total) > (
                 round(best["expected_added"], 9),
                 -best["cost"],
