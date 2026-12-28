@@ -2,7 +2,7 @@
 
 import pandas as pd
 import streamlit as st
-from .point_sources import CLASSES, forecast, walk_forward
+from .point_sources import CLASSES, forecast, walk_forward, with_fields
 from .recruitment import DATA, BANDS, plan, band
 
 
@@ -17,34 +17,44 @@ def render_recruitment():
     history = pd.read_csv(DATA / "source_history.csv").dropna(
         subset=["prior", "common"]
     )
+    lookup = pd.read_csv(DATA / "field_scores_2026.csv")
     expand = st.checkbox("Include inferred promotions from 2017–2020")
     if not expand:
         history = history[history.evidence.eq("profile")]
     if st.checkbox("Exclude groups of 3+ moving between the same teams"):
         history = history[~history.cluster]
-    with st.expander("Does race class improve the forecast?"):
+    with st.expander("Do stronger fields improve the forecast?"):
         st.caption(
             "Mean absolute error in first-year .1 and .Pro points. Each intake uses only earlier years. Lower is better. The outlier toggle below only applies to scenarios."
         )
-        predictions = walk_forward(history)
+        predictions = walk_forward(
+            history,
+            models=(
+                "total",
+                "class_mix",
+                "weighted",
+                "competition",
+                "class_competition",
+            ),
+        )
         if not predictions.empty:
             labels = {
                 "bands": "Prior bands",
                 "total": "Total only",
-                "mix_only": "Class shares only",
+                "weighted": "Field-weighted total",
                 "class_mix": "Total + class",
-                "format_mix": "Total + result type",
-                "combined": "Total + both",
+                "competition": "Total + field strength",
+                "class_competition": "Total + class + strength",
             }
             errors = predictions[list(labels)].sub(predictions.actual, axis=0).abs()
             scores = errors.groupby(predictions.year).mean().rename(columns=labels)
             scores.insert(0, "Riders", predictions.groupby("year").size())
             st.dataframe(scores.round(2))
             st.caption(
-                f"Across {len(errors)} riders, total only averaged {errors.total.mean():.2f} points of error and total plus class averaged {errors.class_mix.mean():.2f}."
+                f"Across {len(errors)} riders, total only averaged {errors.total.mean():.2f} points of error and the field-weighted total averaged {errors.weighted.mean():.2f}."
             )
         st.write(
-            "For season-long team points, published prior totals alone had lower error than total plus class in all five test years (2022–26). Use class as a sensitivity check."
+            "The ten strongest known opponents are rated on previous-season results, excluding the rider. A rating of 100 points is neutral. Each opponent contributes (points − 100) / (points + 100). Delta sums race points times the average of those ten values. The fixed method adds half of delta to the total. Unrated points keep their original value."
         )
     if st.checkbox("Remove the highest gross scorer in each band"):
         history = history.drop(history.groupby("band").common.idxmax())
@@ -103,6 +113,35 @@ def render_recruitment():
         st.caption(
             "159 recruits, 2021–26. In 141 walk-forward tests, error averaged 70.65 points for total only and 71.79 for total plus class. This comparison uses all six seasons regardless of the roster filters."
         )
+        st.caption(
+            "Field-weighted error averaged 68.77. The same five riders led each annual shortlist under total and field-weighted scoring. The 2026 lookup covers only .1 and .Pro races."
+        )
+        field_id = st.number_input(
+            "FirstCycling rider ID for 2026 (0 for manual input)", min_value=0, value=0
+        )
+        rated = delta = 0.0
+        if field_id == 0:
+            rated = st.number_input(
+                "Prior points with rated opposition", min_value=0.0, value=0.0
+            )
+            delta = st.number_input(
+                "Points × field strength, summed across races", value=0.0
+            )
+        try:
+            context = with_fields(
+                row.assign(fc_id=field_id, rated=rated, delta=delta), lookup
+            )
+            w = forecast(full, context, "weighted", "team_points")[0]
+            l = forecast(full, context, "competition", "team_points")[0]
+            st.write(
+                f"Rated {context.rated.iloc[0]:.1f} of {sum(values):.1f} points · Field-weighted **{w:.1f}** · Learned adjustment **{l:.1f}**"
+            )
+            if context.rated.iloc[0] < 0.5 * sum(values):
+                st.caption(
+                    "Less than half of the points have field data. Compare against the total-only forecast."
+                )
+        except ValueError as exc:
+            st.warning(str(exc))
         if sum(values) > full.prior.max():
             st.warning("This total is above the training range.")
     st.subheader("Roster and budget")
@@ -131,14 +170,50 @@ def render_recruitment():
     )
     method = st.selectbox(
         "Forecast method",
-        ["Historical bands", "Total only", "Total + race class (experimental)"],
+        [
+            "Historical bands",
+            "Total only",
+            "Total + race class (experimental)",
+            "Field-weighted total",
+            "Total + field strength (learned)",
+            "Total + class + field strength",
+        ],
     )
     model = {
         "Historical bands": "bands",
         "Total only": "total",
         "Total + race class (experimental)": "class_mix",
+        "Field-weighted total": "weighted",
+        "Total + field strength (learned)": "competition",
+        "Total + class + field strength": "class_competition",
     }[method]
-    if model == "class_mix":
+    by_field = model in ("weighted", "competition", "class_competition")
+    by_class = model in ("class_mix", "class_competition")
+    if by_field:
+        st.caption(
+            "Enter a FirstCycling ID for automatic .1 and .Pro ratings, with both manual columns set to zero. Or enter ID 0 with rated points and delta. Delta is the sum of each race’s points multiplied by field strength. The prior total must include rated points."
+        )
+        with st.expander("Find the FirstCycling ID for a rider"):
+            raw = pd.read_csv(
+                DATA.parent / "rider_race_results_2026.csv",
+                usecols=["rider_id", "rider_name", "team_name"],
+            )
+            raw["rider"] = [
+                str(n).removesuffix(" " + str(t)).strip()
+                for n, t in zip(raw.rider_name, raw.team_name)
+            ]
+            names = raw.drop_duplicates("rider_id")[["rider_id", "rider"]]
+            matches = lookup.merge(names, left_on="fc_id", right_on="rider_id")
+            search = st.text_input("Search riders with covered points")
+            st.dataframe(
+                matches.loc[
+                    matches.rider.str.contains(search, case=False, regex=False),
+                    ["rider", "fc_id", "points", "rated", "delta"],
+                ].round(2),
+                hide_index=True,
+            )
+
+    if by_class:
         st.caption(
             "Split prior points across .1, .Pro (including HC), .2 (including U23), championships and other supported events. All five must sum to the prior total. Unknown breakdowns require a different method."
         )
@@ -158,7 +233,16 @@ def render_recruitment():
                             ],
                         )
                     )
-                    if model == "class_mix"
+                    if by_class
+                    else {}
+                ),
+                **(
+                    {
+                        "fc_id": [0, 0, 0],
+                        "rated": [120.0, 80.0, 50.0],
+                        "delta": [30.0, -20.0, 10.0],
+                    }
+                    if by_field
                     else {}
                 ),
                 "rider": ["Example A", "Example B", "Example C"],
@@ -167,7 +251,8 @@ def render_recruitment():
             }
         ),
         column_order=["rider", "prior", "cost"]
-        + (CLASSES if model == "class_mix" else []),
+        + (CLASSES if by_class else [])
+        + (["fc_id", "rated", "delta"] if by_field else []),
         num_rows="dynamic",
         hide_index=True,
         column_config={
@@ -176,20 +261,37 @@ def render_recruitment():
                 for k, label in zip(
                     CLASSES, [".1", ".Pro / HC", ".2", "Championships", "Other"]
                 )
-                if model == "class_mix"
+                if by_class
             },
+            **(
+                {
+                    "fc_id": st.column_config.NumberColumn(
+                        "FC ID", min_value=0, step=1, required=True, default=0
+                    ),
+                    "rated": st.column_config.NumberColumn(
+                        "Manual rated", min_value=0.0, required=True, default=0.0
+                    ),
+                    "delta": st.column_config.NumberColumn(
+                        "Manual delta", required=True, default=0.0
+                    ),
+                }
+                if by_field
+                else {}
+            ),
             "prior": st.column_config.NumberColumn(min_value=0.0, required=True),
             "cost": st.column_config.NumberColumn(min_value=1.0, required=True),
             "rider": st.column_config.TextColumn(required=True),
         },
     )
     st.caption(
-        "Up to 75 candidates. Costs are illustrative. Each rider draws independently from the historical outcomes in his band. The two continuous methods scale the points in each band to the forecast mean. Their zero rates and joint signing results are scenario assumptions. The optimizer recomputes the top 20 for every feasible combination and breaks ties by lower cost, then higher prior points."
+        "Up to 75 candidates. Costs are illustrative. Each rider draws independently from the historical outcomes in his band. Continuous methods scale the points in each band to the forecast mean. Their zero rates and joint signing results are scenario assumptions. The optimizer recomputes the top 20 for every feasible combination and breaks ties by lower cost, then higher prior points."
     )
     if st.button("Optimize signings", type="primary"):
         try:
             if candidates.isna().any().any():
                 raise ValueError("Complete every candidate row")
+            if by_field:
+                candidates = with_fields(candidates, lookup)
             result = plan(
                 history,
                 candidates,
@@ -224,11 +326,30 @@ def render_recruitment():
                     "Total only": forecast(history, candidates, "total"),
                 }
             )
-            if model == "class_mix":
+            if by_class:
                 estimates["Total + class"] = forecast(history, candidates, "class_mix")
                 estimates["Change"] = (
                     estimates["Total + class"] - estimates["Total only"]
                 )
+            if by_field:
+                estimates["Rated points"] = candidates.rated
+                estimates["Field-weighted total"] = forecast(
+                    history, candidates, "weighted"
+                )
+                estimates["Total + field strength"] = forecast(
+                    history, candidates, "competition"
+                )
+                if by_class:
+                    estimates["Total + class + strength"] = forecast(
+                        history, candidates, model
+                    )
+                estimates["Change"] = (
+                    forecast(history, candidates, model) - estimates["Total only"]
+                )
+                if (candidates.rated < 0.5 * candidates.prior).any():
+                    st.caption(
+                        "Some riders have under 50% field coverage. Compare their results against total only."
+                    )
             st.subheader("Forecast before the roster cutoff")
             st.dataframe(estimates.round(1), hide_index=True)
             if (candidates.prior > history.prior.max()).any():

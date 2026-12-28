@@ -116,7 +116,14 @@ def plan(history, candidates, roster, budget, slots, *, model="bands"):
     if not np.isfinite(roster).all() or not np.isfinite(budget) or budget < 0:
         raise ValueError("Invalid roster or budget")
     base = np.sort(np.r_[np.maximum(roster, 0), np.zeros(20)])[-20:]
-    if model not in ("bands", "total", "class_mix"):
+    if model not in (
+        "bands",
+        "total",
+        "class_mix",
+        "competition",
+        "class_competition",
+        "weighted",
+    ):
         raise ValueError("Unknown recruitment model")
     means = None if model == "bands" else forecast(history, candidates, model)
     pools = {}

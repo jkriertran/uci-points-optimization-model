@@ -78,10 +78,40 @@ The model uses a ridge regression with an unpenalized intercept, penalty 10 and 
 
 The standalone season calculator uses published inputs. The roster optimizer continues to use 2026-scale inputs and .1 and .Pro outcomes. Its default empirical bands are unchanged. For continuous total or class forecasts it scales historical outcomes in the corresponding band by the ratio of predicted to historical mean. This preserves empirical zeros for positive forecasts. Joint gains and probabilities assume independent riders. Only mean prediction was validated. Avoid interpreting projections outside the historical range as precise.
 
-After rebuilding the original ledgers, run the following from the private bundle. The team file has rider_id, team_points, team_pos, team_reserve and team_url. Omit the option for covered races alone. The public planner uses only the derived history tables without names.
+After rebuilding the original ledgers, run the following from the private bundle. The team file has rider_id, team_points, team_pos, team_reserve and team_url. The competition rebuild needs both outcome series. The planner reads the derived history and a separate FirstCycling ID lookup.
 
 ```sh
 python -m scripts.rebuild_point_sources --team-file inputs/points_per_rider_2026.csv
-cp analysis/recruitment/{source_history,season_history}.csv data/recruitment/
-python -m pytest tests/test_recruitment.py tests/test_point_sources.py -q
+python -m scripts.rebuild_competition
+cp analysis/recruitment/{source_history,season_history,field_scores_2026}.csv data/recruitment/
+python -m pytest tests/test_recruitment.py tests/test_point_sources.py tests/test_competition.py -q
 ```
+
+## Strength of competition
+
+The field-weighted total improved the season-long forecast by 1.88 points per recruit (2.7%). It retained the same five highest-ranked riders in every test year. Use it to check a projection, with little evidence yet for changing the shortlist. The optimizer keeps historical bands as its default.
+
+| Forecast input | Season MAE | RMSE | Mean yearly Spearman |
+|---|---:|---:|---:|
+| Published prior total | 70.65 | 124.03 | 0.562 |
+| Total and race class | 71.79 | 128.80 | 0.557 |
+| Total and strength, fitted separately | 69.23 | 122.21 | 0.568 |
+| Field-weighted total | 68.77 | 120.99 | 0.563 |
+| Total, class and strength | 70.34 | 126.18 | 0.568 |
+
+All rows use the same 141 test riders, 2022–26, and the ridge regression above. The outcome is first-year UCI points attributed to the ProTeam on PCS team pages. It excludes some representative-team results. Each year learns from earlier intakes only. The fixed weighting beat total points in five of five years. The paired 95% range for error saved was 0.86–3.13 using 20,000 resamples of whole years with predictions fixed. This is exploratory. Five cohorts, overlapping training sets and several tested variants limit confidence. Removing the five largest improvements after prediction cut the gain to 0.62 points. Using only 58 test riders with at least 80% coverage and positive prior totals, and applying that screen to training too, saved 3.10 points.
+
+### Calculation
+
+1. For a race in year Y, reconstruct each opponent's Y−1 road points using the common 2026 payout scale across supported classes. Use distinct participants from race results, including known nonfinishers where available. Exclude DNS and the focal rider. A stage race uses a single field across stages. Historical fields are a proxy for starters. Missing competitors, calendar gaps and name mismatches can bias estimates.
+2. Require at least 20 other riders and 10 with observed previous-year totals. Select the ten strongest known opponents. For each previous total p, compute (p − 100) / (p + 100). Average the ten contributions to get field strength. A 100-point opponent is neutral. This benchmark and the half-weight below are modeling choices.
+3. Sum each award times its field strength to obtain delta. Rated points are the sum of awards in qualifying fields. Unrated awards contribute zero to delta and remain in the total. The fixed model uses prior + 0.5 × delta, bounding each multiplier between 0.5 and 1.5. The learned version estimates separate slopes on prior and delta. Raw prior determines the optimizer's empirical band in all modes. No UCI points or actual standings change.
+4. Prior scores for season forecasts are positive recorded awards. For the roster optimizer use the 2026 scale. Opponent IDs are provider IDs within a source. At the 2021 and 2026 boundaries, join only unique normalized name tokens. The 2020 profile-to-archive crosswalk is in the rebuild script. No 2015 ledger is available, so the extended 2017 seed gets neutral adjustments.
+
+### Limits and use
+
+The broad season test rates 6,298.57 of 9,461.89 prior points. The 2026 automatic lookup covers only .1 and .Pro races. It contains 1,280 scorers across all teams and does not certify neo-pro eligibility. Mimicking that narrower input at test time rates 25.2% of prior points. Season error goes from 70.65 to 69.49 and improves in four of five years. On the optimizer's 139 recent .1 and .Pro outcomes the equivalent current-scale error goes from 59.18 to 58.29. With broad inputs it reaches 57.75.
+
+Choose **Field-weighted total** or **Total + field strength (learned)**. Search the lookup by rider name, enter the FirstCycling ID, include all prior points in the total and set manual values to zero. For a custom breakdown use ID 0 and enter rated points and delta. The season calculator and optimizer fit different outcomes. The coverage label should guide how much confidence to place in the adjustment. Keep projections separate from actual points and contract availability.
+
+The private rebuild writes opponent_audit.csv (year is intake year, one after the race), competition_tests.csv, rider predictions, limited-coverage tests, and a scouting table if watchlist_2027.csv is present. The audit may include multiple awards at one race. Do not add the published and current columns together.
