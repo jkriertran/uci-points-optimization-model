@@ -1,0 +1,50 @@
+{
+  "team_seasons": 318,
+  "historical_predictor_rows": 278,
+  "missing_next_ranking": 16,
+  "missing_age": 0,
+  "comparable_transition_rows": 262,
+  "evaluated_transitions": 190,
+  "counted_list_sizes": {
+    "2019": {
+      "min": 10,
+      "max": 10,
+      "median": 10.0
+    },
+    "2020": {
+      "min": 9,
+      "max": 10,
+      "median": 10.0
+    },
+    "2021": {
+      "min": 10,
+      "max": 10,
+      "median": 10.0
+    },
+    "2022": {
+      "min": 8,
+      "max": 10,
+      "median": 10.0
+    },
+    "2023": {
+      "min": 10,
+      "max": 20,
+      "median": 20.0
+    },
+    "2024": {
+      "min": 10,
+      "max": 20,
+      "median": 20.0
+    },
+    "2025": {
+      "min": 9,
+      "max": 20,
+      "median": 20.0
+    },
+    "2026": {
+      "min": 12,
+      "max": 20,
+      "median": 20.0
+    }
+  }
+}
